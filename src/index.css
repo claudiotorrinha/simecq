@@ -803,3 +803,95 @@ option {
   background: var(--muted);
   transition: background 0.2s;
 }
+
+/* Season picker (header) */
+.season-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.season-picker-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Season-over-season deltas */
+:root {
+  --delta-down: #fb7185;
+}
+
+:root[data-theme='light'] {
+  --delta-down: #e11d48;
+}
+
+.delta {
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta-up {
+  color: var(--success);
+}
+
+.delta-down {
+  color: var(--delta-down);
+}
+
+.delta-eq,
+.delta-none,
+.delta-note {
+  color: var(--muted);
+}
+
+.delta-note {
+  font-size: 0.8em;
+}
+
+.delta-tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--surface-strong);
+  border: 1px solid var(--card-border);
+}
+
+.prev-season-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.prev-season-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.prev-season-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--foreground);
+}
+
+@media (max-width: 600px) {
+  .prev-season-grid {
+    grid-template-columns: 1fr;
+  }
+}

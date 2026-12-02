@@ -23,3 +23,13 @@ dist-ssr
 *.sln
 *.sw?
 dist
+
+# Python / scraper intermediates
+.venv/
+__pycache__/
+.tmp/
+*.xlsx
+
+# Local tool output
+.codex-temp/
+dev_output.log

@@ -1,0 +1,1915 @@
+{
+  "season": "2026-27",
+  "edition": "44-trofeu-cm-oeiras",
+  "races": [
+    {
+      "id": "gp-milha-de-queijas-1",
+      "gp_key": "milha-queijas",
+      "event_id": 1148,
+      "event_date": "01/12/2026",
+      "simecq_results": [
+        {
+          "escalao": "Sub 10 - Femininos",
+          "posicao": 16,
+          "dorsal": "3212",
+          "nome": "Valentina Natividade",
+          "athlete_key": "valentina natividade",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 3.0,
+          "tempo": "00:02:14:00s",
+          "prova": "Prova 14",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "Sub 10 - Femininos",
+            "posicao": 20,
+            "tempo": "00:02:49:610s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 4,
+            "delta_tempo_s": -35.61,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "Sub 18 - Femininos",
+          "posicao": 17,
+          "dorsal": "1049",
+          "nome": "Lara Correia",
+          "athlete_key": "lara correia",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 3.0,
+          "tempo": "00:07:23:990s",
+          "prova": "Prova 8",
+          "prev_season": null
+        },
+        {
+          "escalao": "Sub 23 - Masculinos",
+          "posicao": 5,
+          "dorsal": "1013",
+          "nome": "Martim Serra",
+          "athlete_key": "martim serra",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 9.0,
+          "tempo": "00:05:29:220s",
+          "prova": "Prova 1",
+          "prev_season": null
+        },
+        {
+          "escalao": "Sub 23 - Masculinos",
+          "posicao": 8,
+          "dorsal": "987",
+          "nome": "Francisco Carvalho",
+          "athlete_key": "francisco carvalho",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 6.0,
+          "tempo": "00:06:02:20s",
+          "prova": "Prova 1",
+          "prev_season": null
+        },
+        {
+          "escalao": "Sub 23 - Masculinos",
+          "posicao": 9,
+          "dorsal": "989",
+          "nome": "Gonçalo Sá",
+          "athlete_key": "goncalo sa",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 5.0,
+          "tempo": "00:06:06:480s",
+          "prova": "Prova 1",
+          "prev_season": null
+        },
+        {
+          "escalao": "Sub 23 - Femininos",
+          "posicao": 3,
+          "dorsal": "962",
+          "nome": "Beatriz Rosado Silva",
+          "athlete_key": "beatriz rosado silva",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 11.0,
+          "tempo": "00:06:38:620s",
+          "prova": "Prova 9",
+          "prev_season": null
+        },
+        {
+          "escalao": "Seniores - Masculinos",
+          "posicao": 29,
+          "dorsal": "963",
+          "nome": "Bernardo Batista",
+          "athlete_key": "bernardo batista",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 2.0,
+          "tempo": "00:05:57:830s",
+          "prova": "Prova 1",
+          "prev_season": null
+        },
+        {
+          "escalao": "Seniores - Masculinos",
+          "posicao": 39,
+          "dorsal": "967",
+          "nome": "Bruno Pinto",
+          "athlete_key": "bruno pinto",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:06:23:730s",
+          "prova": "Prova 1",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "Sub 23 - Masculinos",
+            "posicao": 16,
+            "tempo": "00:06:32:640s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -23,
+            "delta_tempo_s": -8.91,
+            "mudou_escalao": true,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 40",
+          "posicao": 6,
+          "dorsal": "1020",
+          "nome": "Nuno Graça",
+          "athlete_key": "nuno graca",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 8.0,
+          "tempo": "00:05:03:490s",
+          "prova": "Prova 2",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 40",
+            "posicao": 10,
+            "tempo": "00:05:07:650s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 4,
+            "delta_tempo_s": -4.16,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 40",
+          "posicao": 12,
+          "dorsal": "1001",
+          "nome": "José Carmo da Silva",
+          "athlete_key": "jose carmo da silva",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 3.0,
+          "tempo": "00:05:32:260s",
+          "prova": "Prova 2",
+          "prev_season": null
+        },
+        {
+          "escalao": "M 40",
+          "posicao": 14,
+          "dorsal": "975",
+          "nome": "Cláudio Torrinha",
+          "athlete_key": "claudio torrinha",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 3.0,
+          "tempo": "00:05:36:420s",
+          "prova": "Prova 2",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 40",
+            "posicao": 26,
+            "tempo": "00:05:45:730s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 12,
+            "delta_tempo_s": -9.31,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 40",
+          "posicao": 49,
+          "dorsal": "1043",
+          "nome": "Tiago Andrade",
+          "athlete_key": "tiago andrade",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:06:46:550s",
+          "prova": "Prova 2",
+          "prev_season": null
+        },
+        {
+          "escalao": "M 45",
+          "posicao": 53,
+          "dorsal": "1048",
+          "nome": "Yuri Natividade",
+          "athlete_key": "yuri natividade",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:06:39:100s",
+          "prova": "Prova 3",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 45",
+            "posicao": 40,
+            "tempo": "00:06:26:260s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -13,
+            "delta_tempo_s": 12.84,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 45",
+          "posicao": 69,
+          "dorsal": "1022",
+          "nome": "Nuno Sobral",
+          "athlete_key": "nuno sobral",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:07:01:10s",
+          "prova": "Prova 3",
+          "prev_season": null
+        },
+        {
+          "escalao": "M 45",
+          "posicao": 72,
+          "dorsal": "1018",
+          "nome": "Moisés Rodrigues",
+          "athlete_key": "moises rodrigues",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:07:07:260s",
+          "prova": "Prova 3",
+          "prev_season": null
+        },
+        {
+          "escalao": "M 45",
+          "posicao": 76,
+          "dorsal": "1034",
+          "nome": "Ricardo Nobre",
+          "athlete_key": "ricardo nobre",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:07:37:60s",
+          "prova": "Prova 3",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 45",
+            "posicao": 34,
+            "tempo": "00:06:18:550s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -42,
+            "delta_tempo_s": 78.51,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 50",
+          "posicao": 39,
+          "dorsal": "1006",
+          "nome": "Luís Costa",
+          "athlete_key": "luis costa",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:06:26:200s",
+          "prova": "Prova 4",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 50",
+            "posicao": 33,
+            "tempo": "00:06:14:420s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -6,
+            "delta_tempo_s": 11.78,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 50",
+          "posicao": 43,
+          "dorsal": "964",
+          "nome": "Bernardo Salavessa",
+          "athlete_key": "bernardo salavessa",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:06:35:160s",
+          "prova": "Prova 4",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 50",
+            "posicao": 60,
+            "tempo": "00:06:53:200s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 17,
+            "delta_tempo_s": -18.04,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 50",
+          "posicao": 46,
+          "dorsal": "1030",
+          "nome": "Paulo Serra",
+          "athlete_key": "paulo serra",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:06:36:450s",
+          "prova": "Prova 4",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 50",
+            "posicao": 37,
+            "tempo": "00:06:22:500s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -9,
+            "delta_tempo_s": 13.95,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 50",
+          "posicao": 4,
+          "dorsal": "951",
+          "nome": "Ana Coelho",
+          "athlete_key": "ana coelho",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 10.0,
+          "tempo": "00:06:27:310s",
+          "prova": "Prova 10",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 50",
+            "posicao": 6,
+            "tempo": "00:06:43:330s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 2,
+            "delta_tempo_s": -16.02,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 50",
+          "posicao": 35,
+          "dorsal": "976",
+          "nome": "Cristina Oliveira",
+          "athlete_key": "cristina oliveira",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:08:47:300s",
+          "prova": "Prova 10",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 45",
+            "posicao": 36,
+            "tempo": "00:08:26:500s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 1,
+            "delta_tempo_s": 20.8,
+            "mudou_escalao": true,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 55",
+          "posicao": 8,
+          "dorsal": "998",
+          "nome": "João Narra",
+          "athlete_key": "joao narra",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 6.0,
+          "tempo": "00:05:27:00s",
+          "prova": "Prova 5",
+          "prev_season": null
+        },
+        {
+          "escalao": "M 55",
+          "posicao": 15,
+          "dorsal": "990",
+          "nome": "Henrique Ferreira",
+          "athlete_key": "henrique ferreira",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 3.0,
+          "tempo": "00:05:51:800s",
+          "prova": "Prova 5",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 55",
+            "posicao": 9,
+            "tempo": "00:05:53:450s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -6,
+            "delta_tempo_s": -1.65,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 55",
+          "posicao": 30,
+          "dorsal": "1014",
+          "nome": "Miguel Lourenço",
+          "athlete_key": "miguel lourenco",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 2.0,
+          "tempo": "00:06:31:800s",
+          "prova": "Prova 5",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 55",
+            "posicao": 18,
+            "tempo": "00:06:31:590s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -12,
+            "delta_tempo_s": 0.21,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 55",
+          "posicao": 54,
+          "dorsal": "1025",
+          "nome": "Orlando Silva",
+          "athlete_key": "orlando silva",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:07:22:440s",
+          "prova": "Prova 5",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 55",
+            "posicao": 32,
+            "tempo": "00:07:19:440s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -22,
+            "delta_tempo_s": 3.0,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 55",
+          "posicao": 6,
+          "dorsal": "982",
+          "nome": "Eugénia Ribeiro",
+          "athlete_key": "eugenia ribeiro",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 8.0,
+          "tempo": "00:07:08:750s",
+          "prova": "Prova 10",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 55",
+            "posicao": 5,
+            "tempo": "00:07:12:680s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -1,
+            "delta_tempo_s": -3.93,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 55",
+          "posicao": 20,
+          "dorsal": "953",
+          "nome": "Ana Nunes",
+          "athlete_key": "ana nunes",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 3.0,
+          "tempo": "00:08:10:940s",
+          "prova": "Prova 10",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 55",
+            "posicao": 16,
+            "tempo": "00:07:50:730s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -4,
+            "delta_tempo_s": 20.21,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 55",
+          "posicao": 26,
+          "dorsal": "971",
+          "nome": "Celeste Almeida",
+          "athlete_key": "celeste almeida",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 2.0,
+          "tempo": "00:08:45:890s",
+          "prova": "Prova 10",
+          "prev_season": null
+        },
+        {
+          "escalao": "F 55",
+          "posicao": 28,
+          "dorsal": "955",
+          "nome": "Ana Viegas",
+          "athlete_key": "ana viegas",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 2.0,
+          "tempo": "00:08:53:980s",
+          "prova": "Prova 10",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 55",
+            "posicao": 33,
+            "tempo": "00:09:25:900s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 5,
+            "delta_tempo_s": -31.92,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 60",
+          "posicao": 19,
+          "dorsal": "1046",
+          "nome": "Vitor Vital",
+          "athlete_key": "vitor vital",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 3.0,
+          "tempo": "00:06:45:520s",
+          "prova": "Prova 5",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 60",
+            "posicao": 19,
+            "tempo": "00:06:39:420s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 0,
+            "delta_tempo_s": 6.1,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 60",
+          "posicao": 31,
+          "dorsal": "1019",
+          "nome": "Nuno Galvão",
+          "athlete_key": "nuno galvao",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 1.0,
+          "tempo": "00:07:31:10s",
+          "prova": "Prova 5",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "M 60",
+            "posicao": 23,
+            "tempo": "00:07:13:270s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -8,
+            "delta_tempo_s": 17.74,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 60",
+          "posicao": 5,
+          "dorsal": "1007",
+          "nome": "Madalena Magalhães",
+          "athlete_key": "madalena magalhaes",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 9.0,
+          "tempo": "00:08:24:780s",
+          "prova": "Prova 11",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 55",
+            "posicao": 34,
+            "tempo": "00:09:27:610s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 29,
+            "delta_tempo_s": -62.83,
+            "mudou_escalao": true,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 60",
+          "posicao": 10,
+          "dorsal": "1024",
+          "nome": "Olga Galvão",
+          "athlete_key": "olga galvao",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 4.0,
+          "tempo": "00:08:50:60s",
+          "prova": "Prova 11",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 60",
+            "posicao": 11,
+            "tempo": "00:09:23:720s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 1,
+            "delta_tempo_s": -33.66,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "M 65",
+          "posicao": 26,
+          "dorsal": "1031",
+          "nome": "Paulo Silva",
+          "athlete_key": "paulo silva",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 2.0,
+          "tempo": "00:08:23:10s",
+          "prova": "Prova 6",
+          "prev_season": null
+        },
+        {
+          "escalao": "M 65",
+          "posicao": 27,
+          "dorsal": "1241",
+          "nome": "António Lisboa",
+          "athlete_key": "antonio lisboa",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 2.0,
+          "tempo": "00:08:42:670s",
+          "prova": "Prova 6",
+          "prev_season": null
+        },
+        {
+          "escalao": "F 65",
+          "posicao": 3,
+          "dorsal": "1012",
+          "nome": "Maria João Silva",
+          "athlete_key": "maria joao silva",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 11.0,
+          "tempo": "00:08:45:960s",
+          "prova": "Prova 11",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 65",
+            "posicao": 2,
+            "tempo": "00:08:38:700s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -1,
+            "delta_tempo_s": 7.26,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 65",
+          "posicao": 5,
+          "dorsal": "1011",
+          "nome": "Maria João O. Silva",
+          "athlete_key": "maria joao o. silva",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 9.0,
+          "tempo": "00:09:49:490s",
+          "prova": "Prova 11",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 65",
+            "posicao": 3,
+            "tempo": "00:09:44:720s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": -2,
+            "delta_tempo_s": 4.77,
+            "mudou_escalao": false,
+            "mesmo_percurso": true
+          }
+        },
+        {
+          "escalao": "F 70",
+          "posicao": 8,
+          "dorsal": "948",
+          "nome": "Alda Sebastião",
+          "athlete_key": "alda sebastiao",
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 6.0,
+          "tempo": "00:11:21:470s",
+          "prova": "Prova 11",
+          "prev_season": {
+            "race_id": "gp-milha-de-queijas",
+            "event_date": "01/12/2025",
+            "escalao": "F 65",
+            "posicao": 9,
+            "tempo": "00:12:12:00s",
+            "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+            "delta_posicao": 1,
+            "delta_tempo_s": -50.53,
+            "mudou_escalao": true,
+            "mesmo_percurso": true
+          }
+        }
+      ],
+      "club_rankings": [
+        {
+          "posicao": 1,
+          "clube": "Associação Desportiva NucleOeiras - ADNO",
+          "pontos": 786.0
+        },
+        {
+          "posicao": 2,
+          "clube": "Linda-a-Pastora Sporting Clube",
+          "pontos": 517.0
+        },
+        {
+          "posicao": 3,
+          "clube": "Grupo Musical 1º Dezembro Queijas",
+          "pontos": 482.0
+        },
+        {
+          "posicao": 4,
+          "clube": "Associação Run Tejo",
+          "pontos": 471.0
+        },
+        {
+          "posicao": 5,
+          "clube": "Grupo Recreativo e Desportivo “Os Fixes”",
+          "pontos": 230.0
+        },
+        {
+          "posicao": 6,
+          "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+          "pontos": 147.0
+        },
+        {
+          "posicao": 7,
+          "clube": "Grupo Recreativo e Desportivo da Ribeira da Lage",
+          "pontos": 141.0
+        },
+        {
+          "posicao": 8,
+          "clube": "Grupo Recreativo Cultural e Desportivo de Leião",
+          "pontos": 136.0
+        },
+        {
+          "posicao": 9,
+          "clube": "Valejas Atlético Clube",
+          "pontos": 125.0
+        },
+        {
+          "posicao": 10,
+          "clube": "Sociedade de Educação e Recreio \"Os Unidos de Leceia\"",
+          "pontos": 125.0
+        },
+        {
+          "posicao": 11,
+          "clube": "Sport Lisboa e Benfica",
+          "pontos": 103.0
+        },
+        {
+          "posicao": 12,
+          "clube": "Sport Ponto Come",
+          "pontos": 82.0
+        },
+        {
+          "posicao": 13,
+          "clube": "Maratona Clube de Portugal",
+          "pontos": 77.0
+        },
+        {
+          "posicao": 14,
+          "clube": "Grupo Desportivo de BARCARENA",
+          "pontos": 69.0
+        },
+        {
+          "posicao": 15,
+          "clube": "GMCJamor",
+          "pontos": 65.0
+        },
+        {
+          "posicao": 16,
+          "clube": "Associação de Moradores 18 de Maio",
+          "pontos": 62.0
+        },
+        {
+          "posicao": 17,
+          "clube": "Associação Cultural e Recreativa da Ribeira da Lage",
+          "pontos": 60.0
+        },
+        {
+          "posicao": 18,
+          "clube": "Nova Morada Lynx",
+          "pontos": 44.0
+        },
+        {
+          "posicao": 19,
+          "clube": "Fifas Running Team",
+          "pontos": 42.0
+        },
+        {
+          "posicao": 20,
+          "clube": "Associação de Pára-quedistas Tejo-Norte",
+          "pontos": 36.0
+        },
+        {
+          "posicao": 21,
+          "clube": "Núcleo do Sporting Clube de Portugal de Minde",
+          "pontos": 36.0
+        },
+        {
+          "posicao": 22,
+          "clube": "Grupo Desportivo e Recreativo \"A Joanita\"",
+          "pontos": 30.0
+        },
+        {
+          "posicao": 23,
+          "clube": "Miles & Vibes",
+          "pontos": 27.0
+        },
+        {
+          "posicao": 24,
+          "clube": "ADR \"O Relâmpago\"",
+          "pontos": 26.0
+        },
+        {
+          "posicao": 25,
+          "clube": "Agualva runners",
+          "pontos": 21.0
+        },
+        {
+          "posicao": 26,
+          "clube": "Federação da Família para a Paz Mundial e Unificação",
+          "pontos": 20.0
+        },
+        {
+          "posicao": 27,
+          "clube": "AAM - ASSOCIAÇÃO DOS AMIGOS DO ATLETISMO DE MAFRA",
+          "pontos": 18.0
+        },
+        {
+          "posicao": 28,
+          "clube": "Atlético Clube de Porto Salvo",
+          "pontos": 17.0
+        },
+        {
+          "posicao": 29,
+          "clube": "CLUBE DE ATLETISMO DE VALE DE FIGUEIRA",
+          "pontos": 14.0
+        },
+        {
+          "posicao": 30,
+          "clube": "CCD 477 - Oeiras",
+          "pontos": 11.0
+        },
+        {
+          "posicao": 31,
+          "clube": "SFRAA - Sociedade Filarmónica de Refreio Artístico da Amadora",
+          "pontos": 8.0
+        },
+        {
+          "posicao": 32,
+          "clube": "GRD Fixes",
+          "pontos": 6.0
+        },
+        {
+          "posicao": 33,
+          "clube": "CASA DO BENFICA EM ALGUEIRÃO MEM MARTINS - SINTRA",
+          "pontos": 4.0
+        },
+        {
+          "posicao": 34,
+          "clube": "Taebaek Tringulo Taekwondo",
+          "pontos": 4.0
+        },
+        {
+          "posicao": 35,
+          "clube": "Correr Queluz",
+          "pontos": 3.0
+        },
+        {
+          "posicao": 36,
+          "clube": "Team el Comandante",
+          "pontos": 2.0
+        },
+        {
+          "posicao": 37,
+          "clube": "PASTOR RACING",
+          "pontos": 1.0
+        }
+      ]
+    }
+  ],
+  "overall_club_rankings": [
+    {
+      "posicao": 1,
+      "clube": "Associação Desportiva NucleOeiras - ADNO",
+      "pontos": 786.0
+    },
+    {
+      "posicao": 2,
+      "clube": "Linda-a-Pastora Sporting Clube",
+      "pontos": 517.0
+    },
+    {
+      "posicao": 3,
+      "clube": "Grupo Musical 1º Dezembro Queijas",
+      "pontos": 482.0
+    },
+    {
+      "posicao": 4,
+      "clube": "Associação Run Tejo",
+      "pontos": 471.0
+    },
+    {
+      "posicao": 5,
+      "clube": "Grupo Recreativo e Desportivo “Os Fixes”",
+      "pontos": 230.0
+    },
+    {
+      "posicao": 6,
+      "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
+      "pontos": 147.0
+    },
+    {
+      "posicao": 7,
+      "clube": "Grupo Recreativo e Desportivo da Ribeira da Lage",
+      "pontos": 141.0
+    },
+    {
+      "posicao": 8,
+      "clube": "Grupo Recreativo Cultural e Desportivo de Leião",
+      "pontos": 136.0
+    },
+    {
+      "posicao": 9,
+      "clube": "Valejas Atlético Clube",
+      "pontos": 125.0
+    },
+    {
+      "posicao": 10,
+      "clube": "Sociedade de Educação e Recreio \"Os Unidos de Leceia\"",
+      "pontos": 125.0
+    },
+    {
+      "posicao": 11,
+      "clube": "Sport Lisboa e Benfica",
+      "pontos": 103.0
+    },
+    {
+      "posicao": 12,
+      "clube": "Sport Ponto Come",
+      "pontos": 82.0
+    },
+    {
+      "posicao": 13,
+      "clube": "Maratona Clube de Portugal",
+      "pontos": 77.0
+    },
+    {
+      "posicao": 14,
+      "clube": "Grupo Desportivo de BARCARENA",
+      "pontos": 69.0
+    },
+    {
+      "posicao": 15,
+      "clube": "GMCJamor",
+      "pontos": 65.0
+    },
+    {
+      "posicao": 16,
+      "clube": "Associação de Moradores 18 de Maio",
+      "pontos": 62.0
+    },
+    {
+      "posicao": 17,
+      "clube": "Associação Cultural e Recreativa da Ribeira da Lage",
+      "pontos": 60.0
+    },
+    {
+      "posicao": 18,
+      "clube": "Nova Morada Lynx",
+      "pontos": 44.0
+    },
+    {
+      "posicao": 19,
+      "clube": "Fifas Running Team",
+      "pontos": 42.0
+    },
+    {
+      "posicao": 20,
+      "clube": "Associação de Pára-quedistas Tejo-Norte",
+      "pontos": 36.0
+    },
+    {
+      "posicao": 21,
+      "clube": "Núcleo do Sporting Clube de Portugal de Minde",
+      "pontos": 36.0
+    },
+    {
+      "posicao": 22,
+      "clube": "Grupo Desportivo e Recreativo \"A Joanita\"",
+      "pontos": 30.0
+    },
+    {
+      "posicao": 23,
+      "clube": "Miles & Vibes",
+      "pontos": 27.0
+    },
+    {
+      "posicao": 24,
+      "clube": "ADR \"O Relâmpago\"",
+      "pontos": 26.0
+    },
+    {
+      "posicao": 25,
+      "clube": "Agualva runners",
+      "pontos": 21.0
+    },
+    {
+      "posicao": 26,
+      "clube": "Federação da Família para a Paz Mundial e Unificação",
+      "pontos": 20.0
+    },
+    {
+      "posicao": 27,
+      "clube": "AAM - ASSOCIAÇÃO DOS AMIGOS DO ATLETISMO DE MAFRA",
+      "pontos": 18.0
+    },
+    {
+      "posicao": 28,
+      "clube": "Atlético Clube de Porto Salvo",
+      "pontos": 17.0
+    },
+    {
+      "posicao": 29,
+      "clube": "CLUBE DE ATLETISMO DE VALE DE FIGUEIRA",
+      "pontos": 14.0
+    },
+    {
+      "posicao": 30,
+      "clube": "CCD 477 - Oeiras",
+      "pontos": 11.0
+    },
+    {
+      "posicao": 31,
+      "clube": "SFRAA - Sociedade Filarmónica de Refreio Artístico da Amadora",
+      "pontos": 8.0
+    },
+    {
+      "posicao": 32,
+      "clube": "GRD Fixes",
+      "pontos": 6.0
+    },
+    {
+      "posicao": 33,
+      "clube": "CASA DO BENFICA EM ALGUEIRÃO MEM MARTINS - SINTRA",
+      "pontos": 4.0
+    },
+    {
+      "posicao": 34,
+      "clube": "Taebaek Tringulo Taekwondo",
+      "pontos": 4.0
+    },
+    {
+      "posicao": 35,
+      "clube": "Correr Queluz",
+      "pontos": 3.0
+    },
+    {
+      "posicao": 36,
+      "clube": "Team el Comandante",
+      "pontos": 2.0
+    },
+    {
+      "posicao": 37,
+      "clube": "PASTOR RACING",
+      "pontos": 1.0
+    }
+  ],
+  "best_athletes": [
+    {
+      "athlete_key": "beatriz rosado silva",
+      "dorsal": "962",
+      "nome": "Beatriz Rosado Silva",
+      "pontos": 11.0,
+      "participacoes": 1,
+      "escalao": "Sub 23 - Femininos",
+      "posicao_escalao": 3,
+      "pontos_falta_proximo": 2.0,
+      "prev_season_summary": null
+    },
+    {
+      "athlete_key": "maria joao silva",
+      "dorsal": "1012",
+      "nome": "Maria João Silva",
+      "pontos": 11.0,
+      "participacoes": 1,
+      "escalao": "F 65",
+      "posicao_escalao": 3,
+      "pontos_falta_proximo": 2.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -1.0,
+        "media_delta_tempo_s": 7.26,
+        "participacoes": 9,
+        "escalao": "F 65",
+        "posicao_escalao": 3,
+        "pontos": 119.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "ana coelho",
+      "dorsal": "951",
+      "nome": "Ana Coelho",
+      "pontos": 10.0,
+      "participacoes": 1,
+      "escalao": "F 50",
+      "posicao_escalao": 4,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 2.0,
+        "media_delta_tempo_s": -16.02,
+        "participacoes": 9,
+        "escalao": "F 50",
+        "posicao_escalao": 7,
+        "pontos": 71.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "madalena magalhaes",
+      "dorsal": "1007",
+      "nome": "Madalena Magalhães",
+      "pontos": 9.0,
+      "participacoes": 1,
+      "escalao": "F 60",
+      "posicao_escalao": 5,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 29.0,
+        "media_delta_tempo_s": -62.83,
+        "participacoes": 11,
+        "escalao": "F 55",
+        "posicao_escalao": 16,
+        "pontos": 30.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "maria joao o. silva",
+      "dorsal": "1011",
+      "nome": "Maria João O. Silva",
+      "pontos": 9.0,
+      "participacoes": 1,
+      "escalao": "F 65",
+      "posicao_escalao": 5,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -2.0,
+        "media_delta_tempo_s": 4.77,
+        "participacoes": 11,
+        "escalao": "F 65",
+        "posicao_escalao": 2,
+        "pontos": 125.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "martim serra",
+      "dorsal": "1013",
+      "nome": "Martim Serra",
+      "pontos": 9.0,
+      "participacoes": 1,
+      "escalao": "Sub 23 - Masculinos",
+      "posicao_escalao": 5,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 1,
+        "escalao": "Sub 23 - Masculinos",
+        "posicao_escalao": 32,
+        "pontos": 3.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "eugenia ribeiro",
+      "dorsal": "982",
+      "nome": "Eugénia Ribeiro",
+      "pontos": 8.0,
+      "participacoes": 1,
+      "escalao": "F 55",
+      "posicao_escalao": 6,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -1.0,
+        "media_delta_tempo_s": -3.93,
+        "participacoes": 9,
+        "escalao": "F 55",
+        "posicao_escalao": 2,
+        "pontos": 112.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "nuno graca",
+      "dorsal": "1020",
+      "nome": "Nuno Graça",
+      "pontos": 8.0,
+      "participacoes": 1,
+      "escalao": "M 40",
+      "posicao_escalao": 6,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 4.0,
+        "media_delta_tempo_s": -4.16,
+        "participacoes": 7,
+        "escalao": "M 40",
+        "posicao_escalao": 5,
+        "pontos": 74.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "alda sebastiao",
+      "dorsal": "948",
+      "nome": "Alda Sebastião",
+      "pontos": 6.0,
+      "participacoes": 1,
+      "escalao": "F 70",
+      "posicao_escalao": 8,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 1.0,
+        "media_delta_tempo_s": -50.53,
+        "participacoes": 11,
+        "escalao": "F 65",
+        "posicao_escalao": 5,
+        "pontos": 84.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "francisco carvalho",
+      "dorsal": "987",
+      "nome": "Francisco Carvalho",
+      "pontos": 6.0,
+      "participacoes": 1,
+      "escalao": "Sub 23 - Masculinos",
+      "posicao_escalao": 8,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": null
+    },
+    {
+      "athlete_key": "joao narra",
+      "dorsal": "998",
+      "nome": "João Narra",
+      "pontos": 6.0,
+      "participacoes": 1,
+      "escalao": "M 55",
+      "posicao_escalao": 8,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 8,
+        "escalao": "M 55",
+        "posicao_escalao": 5,
+        "pontos": 79.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "goncalo sa",
+      "dorsal": "989",
+      "nome": "Gonçalo Sá",
+      "pontos": 5.0,
+      "participacoes": 1,
+      "escalao": "Sub 23 - Masculinos",
+      "posicao_escalao": 9,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 1,
+        "escalao": "Sub 20 - Masculinos",
+        "posicao_escalao": 19,
+        "pontos": 5.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "olga galvao",
+      "dorsal": "1024",
+      "nome": "Olga Galvão",
+      "pontos": 4.0,
+      "participacoes": 1,
+      "escalao": "F 60",
+      "posicao_escalao": 10,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 1.0,
+        "media_delta_tempo_s": -33.66,
+        "participacoes": 11,
+        "escalao": "F 60",
+        "posicao_escalao": 9,
+        "pontos": 52.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "ana nunes",
+      "dorsal": "953",
+      "nome": "Ana Nunes",
+      "pontos": 3.0,
+      "participacoes": 1,
+      "escalao": "F 55",
+      "posicao_escalao": 11,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -4.0,
+        "media_delta_tempo_s": 20.21,
+        "participacoes": 7,
+        "escalao": "F 50",
+        "posicao_escalao": 44,
+        "pontos": 2.0,
+        "clube": "Sport Ponto Come"
+      }
+    },
+    {
+      "athlete_key": "claudio torrinha",
+      "dorsal": "975",
+      "nome": "Cláudio Torrinha",
+      "pontos": 3.0,
+      "participacoes": 1,
+      "escalao": "M 40",
+      "posicao_escalao": 11,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 12.0,
+        "media_delta_tempo_s": -9.31,
+        "participacoes": 11,
+        "escalao": "M 40",
+        "posicao_escalao": 17,
+        "pontos": 25.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "henrique ferreira",
+      "dorsal": "990",
+      "nome": "Henrique Ferreira",
+      "pontos": 3.0,
+      "participacoes": 1,
+      "escalao": "M 55",
+      "posicao_escalao": 11,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -6.0,
+        "media_delta_tempo_s": -1.65,
+        "participacoes": 9,
+        "escalao": "M 55",
+        "posicao_escalao": 8,
+        "pontos": 47.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "jose carmo da silva",
+      "dorsal": "1001",
+      "nome": "José Carmo da Silva",
+      "pontos": 3.0,
+      "participacoes": 1,
+      "escalao": "M 40",
+      "posicao_escalao": 11,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 6,
+        "escalao": "M 40",
+        "posicao_escalao": 15,
+        "pontos": 29.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "lara correia",
+      "dorsal": "1049",
+      "nome": "Lara Correia",
+      "pontos": 3.0,
+      "participacoes": 1,
+      "escalao": "Sub 18 - Femininos",
+      "posicao_escalao": 11,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 8,
+        "escalao": "Sub 18 - Femininos",
+        "posicao_escalao": 4,
+        "pontos": 68.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "valentina natividade",
+      "dorsal": "3212",
+      "nome": "Valentina Natividade",
+      "pontos": 3.0,
+      "participacoes": 1,
+      "escalao": "Sub 10 - Femininos",
+      "posicao_escalao": 11,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 4.0,
+        "media_delta_tempo_s": -35.61,
+        "participacoes": 8,
+        "escalao": "Sub 10 - Femininos",
+        "posicao_escalao": 13,
+        "pontos": 25.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "vitor vital",
+      "dorsal": "1046",
+      "nome": "Vitor Vital",
+      "pontos": 3.0,
+      "participacoes": 1,
+      "escalao": "M 60",
+      "posicao_escalao": 11,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 0.0,
+        "media_delta_tempo_s": 6.1,
+        "participacoes": 11,
+        "escalao": "M 60",
+        "posicao_escalao": 22,
+        "pontos": 22.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "ana viegas",
+      "dorsal": "955",
+      "nome": "Ana Viegas",
+      "pontos": 2.0,
+      "participacoes": 1,
+      "escalao": "F 55",
+      "posicao_escalao": 12,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 5.0,
+        "media_delta_tempo_s": -31.92,
+        "participacoes": 11,
+        "escalao": "F 55",
+        "posicao_escalao": 19,
+        "pontos": 26.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "antonio lisboa",
+      "dorsal": "1241",
+      "nome": "António Lisboa",
+      "pontos": 2.0,
+      "participacoes": 1,
+      "escalao": "M 65",
+      "posicao_escalao": 12,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": null
+    },
+    {
+      "athlete_key": "bernardo batista",
+      "dorsal": "963",
+      "nome": "Bernardo Batista",
+      "pontos": 2.0,
+      "participacoes": 1,
+      "escalao": "Seniores - Masculinos",
+      "posicao_escalao": 12,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 5,
+        "escalao": "Seniores - Masculinos",
+        "posicao_escalao": 29,
+        "pontos": 18.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "celeste almeida",
+      "dorsal": "971",
+      "nome": "Celeste Almeida",
+      "pontos": 2.0,
+      "participacoes": 1,
+      "escalao": "F 55",
+      "posicao_escalao": 12,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 11,
+        "escalao": "F 55",
+        "posicao_escalao": 18,
+        "pontos": 27.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "miguel lourenco",
+      "dorsal": "1014",
+      "nome": "Miguel Lourenço",
+      "pontos": 2.0,
+      "participacoes": 1,
+      "escalao": "M 55",
+      "posicao_escalao": 12,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -12.0,
+        "media_delta_tempo_s": 0.21,
+        "participacoes": 6,
+        "escalao": "M 55",
+        "posicao_escalao": 31,
+        "pontos": 15.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "paulo silva",
+      "dorsal": "1031",
+      "nome": "Paulo Silva",
+      "pontos": 2.0,
+      "participacoes": 1,
+      "escalao": "M 65",
+      "posicao_escalao": 12,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 11,
+        "escalao": "M 50",
+        "posicao_escalao": 38,
+        "pontos": 12.0,
+        "clube": "Linda-a-Pastora Sporting Clube"
+      }
+    },
+    {
+      "athlete_key": "bernardo salavessa",
+      "dorsal": "964",
+      "nome": "Bernardo Salavessa",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 50",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 17.0,
+        "media_delta_tempo_s": -18.04,
+        "participacoes": 6,
+        "escalao": "M 50",
+        "posicao_escalao": 55,
+        "pontos": 6.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "bruno pinto",
+      "dorsal": "967",
+      "nome": "Bruno Pinto",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "Seniores - Masculinos",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -23.0,
+        "media_delta_tempo_s": -8.91,
+        "participacoes": 8,
+        "escalao": "Sub 23 - Masculinos",
+        "posicao_escalao": 13,
+        "pontos": 32.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "cristina oliveira",
+      "dorsal": "976",
+      "nome": "Cristina Oliveira",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "F 50",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 1.0,
+        "media_delta_tempo_s": 20.8,
+        "participacoes": 9,
+        "escalao": "F 45",
+        "posicao_escalao": 36,
+        "pontos": 12.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "luis costa",
+      "dorsal": "1006",
+      "nome": "Luís Costa",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 50",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -6.0,
+        "media_delta_tempo_s": 11.78,
+        "participacoes": 7,
+        "escalao": "M 50",
+        "posicao_escalao": 29,
+        "pontos": 15.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "moises rodrigues",
+      "dorsal": "1018",
+      "nome": "Moisés Rodrigues",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 45",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 3,
+        "escalao": "M 45",
+        "posicao_escalao": 68,
+        "pontos": 3.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "nuno galvao",
+      "dorsal": "1019",
+      "nome": "Nuno Galvão",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 60",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -8.0,
+        "media_delta_tempo_s": 17.74,
+        "participacoes": 10,
+        "escalao": "M 60",
+        "posicao_escalao": 25,
+        "pontos": 21.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "nuno sobral",
+      "dorsal": "1022",
+      "nome": "Nuno Sobral",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 45",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 6,
+        "escalao": "M 45",
+        "posicao_escalao": 57,
+        "pontos": 6.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "orlando silva",
+      "dorsal": "1025",
+      "nome": "Orlando Silva",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 55",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -22.0,
+        "media_delta_tempo_s": 3.0,
+        "participacoes": 6,
+        "escalao": "M 55",
+        "posicao_escalao": 56,
+        "pontos": 6.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "paulo serra",
+      "dorsal": "1030",
+      "nome": "Paulo Serra",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 50",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -9.0,
+        "media_delta_tempo_s": 13.95,
+        "participacoes": 11,
+        "escalao": "M 50",
+        "posicao_escalao": 27,
+        "pontos": 16.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "ricardo nobre",
+      "dorsal": "1034",
+      "nome": "Ricardo Nobre",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 45",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -42.0,
+        "media_delta_tempo_s": 78.51,
+        "participacoes": 6,
+        "escalao": "M 45",
+        "posicao_escalao": 57,
+        "pontos": 6.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "tiago andrade",
+      "dorsal": "1043",
+      "nome": "Tiago Andrade",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 40",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 0,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 0,
+        "media_delta_posicao": null,
+        "media_delta_tempo_s": null,
+        "participacoes": 4,
+        "escalao": "M 40",
+        "posicao_escalao": 63,
+        "pontos": 5.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
+    {
+      "athlete_key": "yuri natividade",
+      "dorsal": "1048",
+      "nome": "Yuri Natividade",
+      "pontos": 1.0,
+      "participacoes": 1,
+      "escalao": "M 45",
+      "posicao_escalao": 13,
+      "pontos_falta_proximo": 1.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 0,
+        "piorou_posicao": 1,
+        "media_delta_posicao": -13.0,
+        "media_delta_tempo_s": 12.84,
+        "participacoes": 9,
+        "escalao": "M 45",
+        "posicao_escalao": 43,
+        "pontos": 10.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    }
+  ],
+  "prev_season": "2025-26",
+  "updated_at": "2026-12-02T18:30:02Z"
+}

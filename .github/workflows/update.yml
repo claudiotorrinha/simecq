@@ -1,0 +1,80 @@
+# Updates the dashboard data from trofeu.oeiras.pt and publishes it to GitHub Pages.
+#
+# Runs on Sundays (race day) at 12:00, 15:00 and 18:00 UTC. That is Lisbon time in
+# winter; in summer time it runs one hour later, which is still after the races.
+# A run that finds no new data changes nothing and skips the commit (deploy still
+# runs, so code merged to main is always published).
+name: Atualizar dados e publicar
+
+on:
+  schedule:
+    - cron: "0 12,15,18 * * 0"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+      - "src/data/**"
+      - "**.md"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências Python
+        run: pip install -r requirements.txt
+
+      - name: Atualizar dados
+        run: python update_data.py
+
+      - name: Commit dos dados (se mudaram)
+        run: |
+          git add data src/data
+          if git diff --cached --quiet; then
+            echo "Sem dados novos."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git commit -m "data: atualização automática $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

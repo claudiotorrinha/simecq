@@ -1,50 +1,35 @@
-# Oeiras Trophy Dashboard
+# SIMECQ — Troféu CM Oeiras Dashboard
 
-React/Vite dashboard for tracking SIMECQ athlete and club performance in the Trofeu de Oeiras series.
+A React/Vite dashboard that follows the athletes and the team of SIMECQ in the Troféu CM Oeiras. It has a season selector, and compares each athlete with the same GP in the previous season, by position and by time.
 
-## Frontend
+Site: https://claudiotorrinha.github.io/simecq/
 
-Install dependencies:
+## How it updates
+
+The **"Atualizar dados e publicar"** workflow (`.github/workflows/update.yml`) runs on GitHub's servers, so you don't need your PC switched on:
+
+- on Sundays at 12h, 15h and 18h (UTC);
+- by hand: **Actions → Atualizar dados e publicar → Run workflow**;
+- on every push to `main`.
+
+Each run discovers new GPs on its own, updates `src/data/`, commits only if there is new data, and publishes to GitHub Pages. New seasons are detected automatically.
+
+## Running locally
 
 ```bash
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt
+.venv/Scripts/python update_data.py        # update the current season
 npm install
-```
-
-Run locally:
-
-```bash
 npm run dev
 ```
 
-Create a production build:
+More options (`--season`, `--all`) and the details of the data source and the data model are in [AGENTS.md](AGENTS.md).
 
-```bash
-npm run build
+## When the same athlete appears under two names
+
+If someone's name is written differently from one season to the next, add it to `data/athlete_aliases.json`:
+
+```json
+{ "Maria Joao O. Silva": "Maria João Oliveira Silva" }
 ```
-
-Preview the production build:
-
-```bash
-npm run preview
-```
-
-## Data Update Script
-
-The dashboard data is stored in [`src/data/dashboard_data.json`](src/data/dashboard_data.json) and can be refreshed with [`update_data.py`](update_data.py).
-
-Install Python dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Refresh data:
-
-```bash
-python update_data.py
-```
-
-## Notes
-
-- The app currently ships the dashboard data as part of the frontend bundle.
-- After updating the JSON, restart the Vite dev server or rebuild the app to ensure the latest data is reflected.
