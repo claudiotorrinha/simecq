@@ -693,10 +693,12 @@ function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId, setSe
                       <th style={colPos}>Pos</th><th style={colName}>Atleta</th><th style={colEsc}>Escalão</th>
                       {activeSubTab !== 'global' && <th className="sortable-header" style={colTime} onClick={() => handleSort('tempo')}>Tempo{sortArrow('tempo')}</th>}
                       <th className="sortable-header" style={colPts} onClick={() => handleSort('pontos')}>Pts{sortArrow('pontos')}</th>
-                      {showVsPrev && <th style={colPts} title={`Posição vs mesmo GP em ${prevSeasonLabel}`}>Vs época anterior</th>}
+                      {showVsPrev && !isProvaTab && <th style={colPts} title={`Posição vs mesmo GP em ${prevSeasonLabel}`}>Vs época anterior</th>}
+                      {showVsPrev && isProvaTab && <th style={{ ...colPts, whiteSpace: 'nowrap' }} title={`Posição vs mesmo GP em ${prevSeasonLabel}`}>Δ Pos</th>}
+                      {showVsPrev && isProvaTab && <th style={{ ...colTime, whiteSpace: 'nowrap' }} title={`Tempo vs mesmo GP em ${prevSeasonLabel}`}>Δ Tempo</th>}
                     </tr>
                   </thead>
-                  <tbody>{sortedAthletes.map((a, i) => <tr key={i}><td>{renderMedal(a.posicao)}</td><td>{formatAthleteWithDorsal(a)}</td><td>{shortenEscalaoLabel(a.escalao)}</td>{activeSubTab !== 'global' && <td>{a.tempo || '-'}</td>}<td>{a.pontos}</td>{showVsPrev && <td><DeltaPos prev={a.prev_season} /></td>}</tr>)}</tbody>
+                  <tbody>{sortedAthletes.map((a, i) => <tr key={i}><td>{renderMedal(a.posicao)}</td><td>{formatAthleteWithDorsal(a)}</td><td>{shortenEscalaoLabel(a.escalao)}</td>{activeSubTab !== 'global' && <td>{a.tempo || '-'}</td>}<td>{a.pontos}</td>{showVsPrev && <td><DeltaPos prev={a.prev_season} /></td>}{showVsPrev && isProvaTab && <td><DeltaTime prev={a.prev_season} /></td>}</tr>)}</tbody>
                 </table>
               </>
             )}
