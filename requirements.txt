@@ -1,3 +1,5 @@
-beautifulsoup4>=4.12
-openpyxl>=3.1
-pandas>=2.2
+# Scraper dependencies (update_data.py). Pinned so local runs and CI produce identical data.
+# Requires Python >= 3.11 (pandas 3). Dependabot proposes updates monthly.
+beautifulsoup4==4.15.0
+openpyxl==3.1.5
+pandas==3.1.2

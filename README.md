@@ -12,13 +12,26 @@ The **"Atualizar dados e publicar"** workflow (`.github/workflows/update.yml`) r
 - by hand: **Actions → Atualizar dados e publicar → Run workflow**;
 - on every push to `main`.
 
-Each run discovers new GPs on its own, updates `src/data/`, commits only if there is new data, and publishes to GitHub Pages. New seasons are detected automatically.
+Each run tests the scraper, discovers new GPs on its own, updates `src/data/`, commits only if there is new data, and publishes to GitHub Pages. New seasons are detected automatically.
+
+If the council's site changes and the scraped data looks broken (no races, no times, SIMECQ vanished…), the run fails **without writing anything**: GitHub emails you and the site stays as it was.
+
+## Links
+
+Every view has its own address, so you can share or bookmark it:
+
+- `#/2026-27/etapa/gp-milha-de-queijas-1`: one race
+- `#/2026-27/geral`: the season overview
+- `#/2026-27/atleta/claudio-torrinha`: one athlete (the athlete view has a **Copiar link** button)
 
 ## Running locally
 
+Needs Python 3.13 and Node 22.12+.
+
 ```bash
-python -m venv .venv
-.venv/Scripts/pip install -r requirements.txt
+py -3.13 -m venv .venv
+.venv/Scripts/pip install -r requirements-dev.txt
+.venv/Scripts/python -m pytest             # scraper tests (no network)
 .venv/Scripts/python update_data.py        # update the current season
 npm install
 npm run dev

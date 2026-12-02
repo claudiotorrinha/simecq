@@ -758,7 +758,8 @@
         {
           "posicao": 6,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 147.0
+          "pontos": 147.0,
+          "simecq": true
         },
         {
           "posicao": 7,
@@ -947,7 +948,8 @@
     {
       "posicao": 6,
       "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-      "pontos": 147.0
+      "pontos": 147.0,
+      "simecq": true
     },
     {
       "posicao": 7,
@@ -1911,5 +1913,5 @@
     }
   ],
   "prev_season": "2025-26",
-  "updated_at": "2026-12-02T18:37:53Z"
+  "updated_at": "2026-12-02T20:08:43Z"
 }

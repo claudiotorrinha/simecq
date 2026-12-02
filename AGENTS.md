@@ -7,8 +7,8 @@ This is a dashboard for the athletes and the team of **SIMECQ** (Sociedade de In
 The pieces:
 
 - `update_data.py` is a deterministic scraper. It reads `trofeu.oeiras.pt` and generates the data.
-- `src/` is the React 19 + Vite + Recharts app. It is a static site and bundles the JSON at build time.
-- `.github/workflows/update.yml` runs the scraper on Sundays, commits the data and publishes to GitHub Pages.
+- `src/` is the React 19 + Vite 8 + Recharts app. It is a static site: each season's JSON becomes its own chunk, loaded when that season is shown.
+- `.github/workflows/update.yml` runs the tests and the scraper on Sundays, commits the data and publishes to GitHub Pages. `.github/workflows/check.yml` runs tests, lint and build on `develop` and on PRs.
 - The site is published at https://claudiotorrinha.github.io/simecq/.
 
 ## Structure
@@ -21,19 +21,26 @@ The pieces:
 | `data/archive/<season>.results.json` | All athletes from all clubs, in compact form. It is the basis for the next season's comparison, and it is not bundled. |
 | `data/events_index.json` | Cache of discovered events (slug → event_id, date, season, gp_key). |
 | `data/athlete_aliases.json` | Optional: `{"Name as written in one year": "Canonical name"}` to join athletes across seasons. |
-| `src/App.jsx` | The whole UI: `RaceStatsView`, `OverallStatsView`, `AthleteStatsView`. |
-| `src/index.css` | Styles and theme variables (dark/light). `App.css` is not used. |
+| `src/App.jsx` | Shell only: header, season picker, tabs, routing. |
+| `src/components/` | `RaceStatsView`, `OverallStatsView`, `AthleteStatsView`, and small shared pieces (`Delta`, `TableScroll`, `ClubFilterBar`, `Medal`). |
+| `src/lib/format.js` | Formatting helpers (`athleteId`, `formatSeason`, `formatRaceLabel`, `formatUpdatedAt`, escalão sorting…). |
+| `src/lib/seasons.js` | Loads season JSON on demand (`import.meta.glob`), `DEFAULT_SEASON` from `index.json`. |
+| `src/lib/route.js` | Hash routing: `#/<season>/<etapa\|geral\|atleta>/<race id \| athlete slug>`. The athlete slug is `athlete_key` with spaces → `-`. |
+| `src/index.css` | Styles and theme variables (dark/light). |
+| `tests/` | pytest tests for the scraper (no network). |
 | `.tmp/` | Temporary Excel files. Can be deleted. |
 | `skills/` | Skills for AI agents. They are not part of the app. |
 
 ## Running locally
 
 ```bash
-python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # once
+py -3.13 -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt   # once (Python 3.13, Node 22.12+)
+.venv/Scripts/python -m pytest                   # scraper tests, no network
 .venv/Scripts/python update_data.py              # current season (+ previous season if its archive is missing)
 .venv/Scripts/python update_data.py --season 2025-26   # rebuild one season from scratch
 .venv/Scripts/python update_data.py --all        # rebuild the current and previous seasons (~2 min)
 npm install && npm run dev                       # http://localhost:5173
+npm run lint                                     # must stay at 0 errors (CI runs it)
 npm run build                                    # -> dist/ (not committed; the workflow publishes it)
 ```
 
@@ -46,7 +53,11 @@ The default run is incremental. Races older than 21 days (`REFRESH_WINDOW_DAYS`)
 - `workflow_dispatch`: a manual button in the Actions tab;
 - a push to `main`.
 
-Each run does scraper → commit `data:` (only if something changed) → `npm run build` → deploy to Pages.
+Each run does pytest → scraper → commit `data:` (only if something changed) → `npm run lint` + `npm run build` → deploy to Pages.
+
+**Validation:** before writing anything, `update_data.py` runs `validate_season()` on every season it built. If a season has discovered events but no races, a race has no results or no club ranking, more than 50% (`MAX_MISSING_TIMES`) of a race's athletes have no time, SIMECQ had results before and now has none, or `best_athletes` is empty, the script writes nothing and exits 1. The workflow then fails, GitHub emails the owner, and the site stays as it was. Fix the scraper; don't loosen the checks to get past a real layout change.
+
+**Dependencies:** versions are pinned (`requirements.txt`, `package-lock.json`). Dependabot (`.github/dependabot.yml`) opens monthly grouped PRs against `develop` for pip, npm and GitHub Actions. `.gitattributes` forces LF line endings, so the generated JSON diffs the same on Windows and in CI.
 
 - Schedules only run on the **default branch (`main`)**. The bot's commits land on `main`, so `develop` needs to merge `main` before new work.
 - On a public repository, GitHub turns off scheduled workflows after 60 days without commits. This can happen in the summer, and the fix is to re-enable the workflow in the Actions tab.
@@ -96,4 +107,6 @@ Each run does scraper → commit `data:` (only if something changed) → `npm ru
 - Calculations and business rules go in `update_data.py`, which is deterministic. React only presents.
 - The generated JSON is committed: it is the dashboard's history. Don't edit it by hand. Fix the scraper and run it again.
 - When the site changes (new layout, new slugs), fix the scraper, test with `--all`, and update the "Data source" section above.
-- `npm run lint` has a few errors that were already there before (unused variables, `setState` in an effect in `AthleteStatsView`).
+- `npm run lint` is at 0 errors and CI enforces it. `pytest` covers the rules in `update_data.py`: when you change a rule, change or add its test.
+- Club rankings carry `simecq: true` (from `is_simecq()` in Python). The frontend uses that flag and never matches the club name itself.
+- State that should be shareable (season, tab, race, athlete) lives in the URL hash (`src/lib/route.js`), not in `useState`.

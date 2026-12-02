@@ -930,3 +930,16 @@ option {
   font-size: 0.9rem;
   color: var(--foreground);
 }
+
+.updated-at {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.share-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}

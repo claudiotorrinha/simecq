@@ -225,7 +225,10 @@ def parse_colectivo(xlsx):
     for _, row in df.dropna(subset=["Posição", "Pontos"]).iterrows():
         club = clean_name(row.get(club_col, "")) if club_col else ""
         if club:
-            rows.append({"posicao": int(row["Posição"]), "clube": club, "pontos": float(row["Pontos"])})
+            entry = {"posicao": int(row["Posição"]), "clube": club, "pontos": float(row["Pontos"])}
+            if is_simecq(club):
+                entry["simecq"] = True  # the frontend relies on this flag instead of matching names
+            rows.append(entry)
     return rows
 
 
@@ -583,6 +586,44 @@ def add_prev_season(season_json, prev_archive, cur_archive):
     return season_json
 
 
+# --------------------------------------------------------------- validation
+
+# A race where more than this share of athletes has no time means the prova
+# pages could not be read (site layout change?).
+MAX_MISSING_TIMES = 0.5
+
+
+def validate_season(season_json, archive_json, previous_json, expected_events):
+    """Sanity checks before anything is written. Returns a list of problems;
+    if it is not empty, nothing is saved and the run fails (so a broken scrape
+    never reaches the published site)."""
+    problems = []
+    season = season_json["season"]
+    races = season_json["races"]
+    if expected_events and not races:
+        problems.append(f"{season}: {expected_events} events discovered but no race could be processed")
+
+    prev_simecq = {r["id"]: len(r["simecq_results"]) for r in (previous_json or {}).get("races", [])}
+    by_id = {r["id"]: r for r in races}
+    for arch in archive_json["races"]:
+        rid = arch["race_id"]
+        results = arch["results"]
+        if not results:
+            problems.append(f"{season}/{rid}: no athletes parsed")
+            continue
+        if not by_id.get(rid, {}).get("club_rankings"):
+            problems.append(f"{season}/{rid}: empty club rankings")
+        missing = sum(1 for r in results if not r.get("t"))
+        if missing / len(results) > MAX_MISSING_TIMES:
+            problems.append(f"{season}/{rid}: {missing}/{len(results)} athletes without time")
+        if prev_simecq.get(rid) and not by_id.get(rid, {}).get("simecq_results"):
+            problems.append(f"{season}/{rid}: had {prev_simecq[rid]} SIMECQ results, now 0")
+
+    if races and not season_json["best_athletes"]:
+        problems.append(f"{season}: races exist but no SIMECQ athletes in the standings")
+    return problems
+
+
 # ------------------------------------------------------------------- output
 
 def save_season(season_json, archive_json):
@@ -641,13 +682,29 @@ def main():
             plan.append((prev, True))
         plan.append((current, False))
 
+    # Build and validate everything first; write only if every season is sane.
+    built, archives, problems = [], {}, []
     for season, full in plan:
         log(f"Season {season} ({'full rebuild' if full else 'incremental'})")
         season_json, archive_json = build_season(season, index, edition_slugs, athlete_key, full)
-        prev_archive = read_json(os.path.join(ARCHIVE_DIR, f"{previous_season(season)}.results.json"), None)
+        prev_season_id = previous_season(season)
+        prev_archive = archives.get(prev_season_id) or read_json(
+            os.path.join(ARCHIVE_DIR, f"{prev_season_id}.results.json"), None)
         add_prev_season(season_json, prev_archive, archive_json)
-        save_season(season_json, archive_json)
+        archives[season] = archive_json
+        expected = sum(1 for ev in index.values() if ev["season"] == season)
+        problems += validate_season(season_json, archive_json,
+                                    read_json(os.path.join(SEASONS_DIR, f"{season}.json"), None), expected)
+        built.append((season_json, archive_json))
 
+    if problems:
+        log("VALIDATION FAILED - nothing was written:")
+        for p in problems:
+            log(f"  x {p}")
+        sys.exit(1)
+
+    for season_json, archive_json in built:
+        save_season(season_json, archive_json)
     write_seasons_index()
     log("Done.")
 

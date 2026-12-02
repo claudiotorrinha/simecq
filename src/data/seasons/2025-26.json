@@ -498,7 +498,8 @@
         {
           "posicao": 10,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 145.0
+          "pontos": 145.0,
+          "simecq": true
         },
         {
           "posicao": 11,
@@ -1448,7 +1449,8 @@
         {
           "posicao": 6,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 252.0
+          "pontos": 252.0,
+          "simecq": true
         },
         {
           "posicao": 7,
@@ -2143,7 +2145,8 @@
         {
           "posicao": 8,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 168.0
+          "pontos": 168.0,
+          "simecq": true
         },
         {
           "posicao": 9,
@@ -2857,7 +2860,8 @@
         {
           "posicao": 5,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 231.0
+          "pontos": 231.0,
+          "simecq": true
         },
         {
           "posicao": 6,
@@ -3395,7 +3399,8 @@
         {
           "posicao": 7,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 162.0
+          "pontos": 162.0,
+          "simecq": true
         },
         {
           "posicao": 8,
@@ -4031,7 +4036,8 @@
         {
           "posicao": 5,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 225.0
+          "pontos": 225.0,
+          "simecq": true
         },
         {
           "posicao": 6,
@@ -4685,7 +4691,8 @@
         {
           "posicao": 6,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 223.0
+          "pontos": 223.0,
+          "simecq": true
         },
         {
           "posicao": 7,
@@ -5463,7 +5470,8 @@
         {
           "posicao": 4,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 271.0
+          "pontos": 271.0,
+          "simecq": true
         },
         {
           "posicao": 5,
@@ -6221,7 +6229,8 @@
         {
           "posicao": 5,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 247.0
+          "pontos": 247.0,
+          "simecq": true
         },
         {
           "posicao": 6,
@@ -6898,7 +6907,8 @@
         {
           "posicao": 6,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 245.0
+          "pontos": 245.0,
+          "simecq": true
         },
         {
           "posicao": 7,
@@ -7703,7 +7713,8 @@
         {
           "posicao": 5,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 246.0
+          "pontos": 246.0,
+          "simecq": true
         },
         {
           "posicao": 6,
@@ -7872,7 +7883,8 @@
     {
       "posicao": 6,
       "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-      "pontos": 2415.0
+      "pontos": 2415.0,
+      "simecq": true
     },
     {
       "posicao": 7,
@@ -9093,5 +9105,5 @@
     }
   ],
   "prev_season": null,
-  "updated_at": "2026-12-02T18:07:41Z"
+  "updated_at": "2026-12-02T20:08:43Z"
 }

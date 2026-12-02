@@ -1,0 +1,38 @@
+# Checks (tests, lint, build) for work in progress: pushes to develop and pull requests,
+# including the Dependabot ones. Does not scrape or deploy; update.yml does that on main.
+name: Verificar
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Testes do scraper
+        run: |
+          pip install -r requirements-dev.txt
+          pytest -q
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Lint e build
+        run: |
+          npm ci
+          npm run lint
+          npm run build
