@@ -359,6 +359,9 @@ function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId, setSe
   const vsPrev = raceData.simecq_results.filter(a => a.prev_season);
   const vsPrevBetter = vsPrev.filter(a => a.prev_season.delta_posicao > 0).length;
   const vsPrevWorse = vsPrev.filter(a => a.prev_season.delta_posicao < 0).length;
+  const vsPrevSame = vsPrev.length - vsPrevBetter - vsPrevWorse;
+  const vsPrevTimed = vsPrev.filter(a => a.prev_season.delta_tempo_s !== null && a.prev_season.delta_tempo_s !== undefined);
+  const vsPrevFaster = vsPrevTimed.filter(a => a.prev_season.delta_tempo_s < 0).length;
   const showVsPrev = Boolean(prevSeasonLabel) && vsPrev.length > 0;
   const kpiSpan = showVsPrev ? 'span 3' : 'span 4';
 
@@ -486,12 +489,32 @@ function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId, setSe
         </div>
         {showVsPrev && (
           <div className="bento-item" style={{ gridColumn: kpiSpan }}>
-            <div className="item-title"><History size={16} /> Vs {prevSeasonLabel}</div>
-            <div className="kpi-value">
-              <span className="delta-up">▲{vsPrevBetter}</span>{' '}
-              <span className="delta-down">▼{vsPrevWorse}</span>
+            <div className="item-title"><History size={16} /> Vs época anterior</div>
+            <div className="vs-card-stats">
+              <div>
+                <span className="vs-card-value delta-up">{vsPrevBetter}</span>
+                <span className="vs-card-label">subiram</span>
+              </div>
+              <div>
+                <span className="vs-card-value delta-down">{vsPrevWorse}</span>
+                <span className="vs-card-label">desceram</span>
+              </div>
+              {vsPrevSame > 0 && (
+                <div>
+                  <span className="vs-card-value delta-eq">{vsPrevSame}</span>
+                  <span className="vs-card-label">{vsPrevSame === 1 ? 'igual' : 'iguais'}</span>
+                </div>
+              )}
             </div>
-            <div className="kpi-subtext">Posição vs mesmo GP em {prevSeasonLabel} ({vsPrev.length} atletas)</div>
+            <div className="kpi-subtext">
+              Posição no escalão · {vsPrev.length} atletas com resultado nos dois anos
+            </div>
+            {vsPrevTimed.length > 0 && (
+              <div className="vs-card-time">
+                Mais rápidos: <strong className="delta-up">{vsPrevFaster}</strong> de {vsPrevTimed.length}
+                <span className="kpi-subtext"> (com tempo comparável)</span>
+              </div>
+            )}
           </div>
         )}
 
@@ -539,7 +562,7 @@ function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId, setSe
             {provasArray.map(p => <button key={p} className={`sub-tab-btn ${activeSubTab === p ? 'active' : ''}`} onClick={() => setSubTab(p)}>{p}</button>)}
             {improvers.length > 0 && <button className={`sub-tab-btn ${activeSubTab === 'improvers' ? 'active' : ''}`} onClick={() => setSubTab('improvers')}>Subidas</button>}
             {newAthletes.length > 0 && <button className={`sub-tab-btn ${activeSubTab === 'new' ? 'active' : ''}`} onClick={() => setSubTab('new')}>Estreias</button>}
-            {showVsPrev && <button className={`sub-tab-btn ${activeSubTab === 'vsPrev' ? 'active' : ''}`} onClick={() => setSubTab('vsPrev')}>Vs {prevSeasonLabel}</button>}
+            {showVsPrev && <button className={`sub-tab-btn ${activeSubTab === 'vsPrev' ? 'active' : ''}`} onClick={() => setSubTab('vsPrev')} title={`Mesmo GP em ${prevSeasonLabel}`}>Vs época anterior</button>}
           </div>
 
           {isProvaTab && (
@@ -568,9 +591,9 @@ function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId, setSe
                   <tr>
                     <th>Atleta</th>
                     <th className="sortable-header" onClick={() => handleVsPrevSort('escalao')}>Escalão{vsPrevSortArrow('escalao')}</th>
-                    <th>Pos {prevSeasonLabel} → {formatSeason(data.season)}</th>
+                    <th title={`${prevSeasonLabel} → ${formatSeason(data.season)}`}>Pos anterior → atual</th>
                     <th className="sortable-header" onClick={() => handleVsPrevSort('delta_posicao')}>Δ Pos{vsPrevSortArrow('delta_posicao')}</th>
-                    <th>Tempo {formatSeason(data.season)}</th>
+                    <th>Tempo</th>
                     <th className="sortable-header" onClick={() => handleVsPrevSort('delta_tempo_s')}>Δ Tempo{vsPrevSortArrow('delta_tempo_s')}</th>
                   </tr>
                 </thead>
@@ -670,7 +693,7 @@ function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId, setSe
                       <th style={colPos}>Pos</th><th style={colName}>Atleta</th><th style={colEsc}>Escalão</th>
                       {activeSubTab !== 'global' && <th className="sortable-header" style={colTime} onClick={() => handleSort('tempo')}>Tempo{sortArrow('tempo')}</th>}
                       <th className="sortable-header" style={colPts} onClick={() => handleSort('pontos')}>Pts{sortArrow('pontos')}</th>
-                      {showVsPrev && <th style={colPts} title={`Posição vs mesmo GP em ${prevSeasonLabel}`}>vs {prevSeasonLabel}</th>}
+                      {showVsPrev && <th style={colPts} title={`Posição vs mesmo GP em ${prevSeasonLabel}`}>Vs época anterior</th>}
                     </tr>
                   </thead>
                   <tbody>{sortedAthletes.map((a, i) => <tr key={i}><td>{renderMedal(a.posicao)}</td><td>{formatAthleteWithDorsal(a)}</td><td>{shortenEscalaoLabel(a.escalao)}</td>{activeSubTab !== 'global' && <td>{a.tempo || '-'}</td>}<td>{a.pontos}</td>{showVsPrev && <td><DeltaPos prev={a.prev_season} /></td>}</tr>)}</tbody>
@@ -1263,13 +1286,13 @@ function AthleteStatsView({ data, renderMedal, theme }) {
 
             {prevSeasonLabel && (
               <div className="bento-item animate-fade-up" style={{ gridColumn: 'span 12' }}>
-                <div className="item-title"><TrendingUp size={16} /> Evolução vs época {prevSeasonLabel}</div>
+                <div className="item-title"><TrendingUp size={16} /> Evolução vs época anterior</div>
                 {!prevSummary ? (
-                  <div className="kpi-subtext">Sem registo deste atleta no Troféu em {prevSeasonLabel}.</div>
+                  <div className="kpi-subtext">Sem registo deste atleta no Troféu na época anterior.</div>
                 ) : (
                   <div className="prev-season-grid">
                     <div>
-                      <span className="simecq-stat-label">Final {prevSeasonLabel}</span>
+                      <span className="simecq-stat-label">Final da época anterior</span>
                       <span className="prev-season-value">
                         {prevSummary.posicao_escalao ? `#${prevSummary.posicao_escalao}` : 'N/A'}
                       </span>
@@ -1384,8 +1407,8 @@ function AthleteStatsView({ data, renderMedal, theme }) {
                       <th>Tempo</th>
                       <th>Pontos</th>
                       <th>Acumulado</th>
-                      {prevSeasonLabel && <th>Δ Pos vs {prevSeasonLabel}</th>}
-                      {prevSeasonLabel && <th>Δ Tempo vs {prevSeasonLabel}</th>}
+                      {prevSeasonLabel && <th>Δ Pos vs época anterior</th>}
+                      {prevSeasonLabel && <th>Δ Tempo vs época anterior</th>}
                     </tr>
                   </thead>
                   <tbody>
