@@ -1305,16 +1305,34 @@ function AthleteStatsView({ data, renderMedal, theme }) {
                     </div>
                     <div>
                       <span className="simecq-stat-label">Mesmo GP, posição</span>
-                      <span className="prev-season-value">
-                        {prevSummary.gps_comparaveis > 0 ? (
-                          <><span className="delta-up">▲{prevSummary.melhorou_posicao}</span> <span className="delta-down">▼{prevSummary.piorou_posicao}</span></>
-                        ) : '—'}
-                      </span>
-                      <span className="kpi-subtext">
-                        {prevSummary.gps_comparaveis > 0
-                          ? `${prevSummary.gps_comparaveis} GP${prevSummary.gps_comparaveis > 1 ? 's' : ''} comparáve${prevSummary.gps_comparaveis > 1 ? 'is' : 'l'} • média ${prevSummary.media_delta_posicao > 0 ? '+' : ''}${String(prevSummary.media_delta_posicao).replace('.', ',')} lugares`
-                          : 'Ainda sem GPs repetidos esta época'}
-                      </span>
+                      {(() => {
+                        // Average places gained (+) / lost (−) vs the same GPs last season
+                        const n = prevSummary.gps_comparaveis;
+                        const avg = prevSummary.media_delta_posicao;
+                        if (!n || avg === null) {
+                          return (
+                            <>
+                              <span className="prev-season-value">—</span>
+                              <span className="kpi-subtext">Ainda sem GPs repetidos esta época</span>
+                            </>
+                          );
+                        }
+                        const avgText = String(Math.round(Math.abs(avg) * 10) / 10).replace('.', ',');
+                        const gpWord = n === 1 ? 'GP' : 'GPs';
+                        return (
+                          <>
+                            <span className="prev-season-value">
+                              {avg > 0 ? <span className="delta-up">▲ {avgText}</span>
+                                : avg < 0 ? <span className="delta-down">▼ {avgText}</span>
+                                  : <span className="delta-eq">= 0</span>}
+                            </span>
+                            <span className="kpi-subtext">
+                              {avg === 0 ? 'Mesma posição' : `${avg > 0 ? 'Lugares ganhos' : 'Lugares perdidos'}${n > 1 ? ' em média' : ''}`}
+                              {` · melhor em ${prevSummary.melhorou_posicao} de ${n} ${gpWord}`}
+                            </span>
+                          </>
+                        );
+                      })()}
                     </div>
                     <div>
                       <span className="simecq-stat-label">Mesmo GP, tempo</span>
