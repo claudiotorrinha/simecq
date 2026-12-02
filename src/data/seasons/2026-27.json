@@ -733,17 +733,17 @@
         {
           "posicao": 1,
           "clube": "Associação Desportiva NucleOeiras - ADNO",
-          "pontos": 786.0
+          "pontos": 788.0
         },
         {
           "posicao": 2,
           "clube": "Linda-a-Pastora Sporting Clube",
-          "pontos": 517.0
+          "pontos": 518.0
         },
         {
           "posicao": 3,
           "clube": "Grupo Musical 1º Dezembro Queijas",
-          "pontos": 482.0
+          "pontos": 479.0
         },
         {
           "posicao": 4,
@@ -778,7 +778,7 @@
         {
           "posicao": 10,
           "clube": "Sociedade de Educação e Recreio \"Os Unidos de Leceia\"",
-          "pontos": 125.0
+          "pontos": 123.0
         },
         {
           "posicao": 11,
@@ -808,7 +808,7 @@
         {
           "posicao": 16,
           "clube": "Associação de Moradores 18 de Maio",
-          "pontos": 62.0
+          "pontos": 64.0
         },
         {
           "posicao": 17,
@@ -818,7 +818,7 @@
         {
           "posicao": 18,
           "clube": "Nova Morada Lynx",
-          "pontos": 44.0
+          "pontos": 47.0
         },
         {
           "posicao": 19,
@@ -922,17 +922,17 @@
     {
       "posicao": 1,
       "clube": "Associação Desportiva NucleOeiras - ADNO",
-      "pontos": 786.0
+      "pontos": 788.0
     },
     {
       "posicao": 2,
       "clube": "Linda-a-Pastora Sporting Clube",
-      "pontos": 517.0
+      "pontos": 518.0
     },
     {
       "posicao": 3,
       "clube": "Grupo Musical 1º Dezembro Queijas",
-      "pontos": 482.0
+      "pontos": 479.0
     },
     {
       "posicao": 4,
@@ -967,7 +967,7 @@
     {
       "posicao": 10,
       "clube": "Sociedade de Educação e Recreio \"Os Unidos de Leceia\"",
-      "pontos": 125.0
+      "pontos": 123.0
     },
     {
       "posicao": 11,
@@ -997,7 +997,7 @@
     {
       "posicao": 16,
       "clube": "Associação de Moradores 18 de Maio",
-      "pontos": 62.0
+      "pontos": 64.0
     },
     {
       "posicao": 17,
@@ -1007,7 +1007,7 @@
     {
       "posicao": 18,
       "clube": "Nova Morada Lynx",
-      "pontos": 44.0
+      "pontos": 47.0
     },
     {
       "posicao": 19,
@@ -1911,5 +1911,5 @@
     }
   ],
   "prev_season": "2025-26",
-  "updated_at": "2026-12-02T18:30:02Z"
+  "updated_at": "2026-12-02T18:37:53Z"
 }
