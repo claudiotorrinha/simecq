@@ -586,6 +586,45 @@ def add_prev_season(season_json, prev_archive, cur_archive):
     return season_json
 
 
+def club_race_summary(race):
+    """SIMECQ's result in one GP: official club ranking (Colectivo sheet) plus how
+    many SIMECQ athletes took part. None if SIMECQ didn't race that GP."""
+    club = next((c for c in race.get("club_rankings", []) if c.get("simecq")), None)
+    athletes = len(race.get("simecq_results", []))
+    if not club and not athletes:
+        return None
+    return {
+        "posicao": club["posicao"] if club else None,
+        "pontos": club["pontos"] if club else sum(a["pontos"] for a in race["simecq_results"]),
+        "atletas": athletes,
+        "clubes": len(race.get("club_rankings", [])),
+    }
+
+
+def add_club_prev_season(season_json, prev_season_json):
+    """Attach `club_prev_season` to every race: SIMECQ in the same GP (gp_key) the
+    previous season, with deltas. Positive delta_posicao = better rank this year;
+    delta_pontos / delta_atletas = this year minus last year."""
+    prev_by_gp = {r.get("gp_key"): r for r in (prev_season_json or {}).get("races", [])}
+    for race in season_json["races"]:
+        race["club_prev_season"] = None
+        prev_race = prev_by_gp.get(race.get("gp_key"))
+        cur = club_race_summary(race)
+        prev = club_race_summary(prev_race) if prev_race else None
+        if not cur or not prev:
+            continue
+        both_ranked = cur["posicao"] is not None and prev["posicao"] is not None
+        race["club_prev_season"] = {
+            "race_id": prev_race["id"],
+            "event_date": prev_race["event_date"],
+            **prev,
+            "delta_posicao": prev["posicao"] - cur["posicao"] if both_ranked else None,
+            "delta_pontos": round(cur["pontos"] - prev["pontos"], 2),
+            "delta_atletas": cur["atletas"] - prev["atletas"],
+        }
+    return season_json
+
+
 # --------------------------------------------------------------- validation
 
 # A race where more than this share of athletes has no time means the prova
@@ -683,7 +722,7 @@ def main():
         plan.append((current, False))
 
     # Build and validate everything first; write only if every season is sane.
-    built, archives, problems = [], {}, []
+    built, archives, season_jsons, problems = [], {}, {}, []
     for season, full in plan:
         log(f"Season {season} ({'full rebuild' if full else 'incremental'})")
         season_json, archive_json = build_season(season, index, edition_slugs, athlete_key, full)
@@ -691,7 +730,10 @@ def main():
         prev_archive = archives.get(prev_season_id) or read_json(
             os.path.join(ARCHIVE_DIR, f"{prev_season_id}.results.json"), None)
         add_prev_season(season_json, prev_archive, archive_json)
+        add_club_prev_season(season_json, season_jsons.get(prev_season_id) or read_json(
+            os.path.join(SEASONS_DIR, f"{prev_season_id}.json"), None))
         archives[season] = archive_json
+        season_jsons[season] = season_json
         expected = sum(1 for ev in index.values() if ev["season"] == season)
         problems += validate_season(season_json, archive_json,
                                     read_json(os.path.join(SEASONS_DIR, f"{season}.json"), None), expected)

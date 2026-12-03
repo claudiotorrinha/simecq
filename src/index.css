@@ -943,3 +943,13 @@ option {
   gap: 0.4rem;
   white-space: nowrap;
 }
+
+.kpi-vs {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.kpi-vs .delta {
+  font-weight: 600;
+}

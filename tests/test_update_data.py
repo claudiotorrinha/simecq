@@ -265,3 +265,43 @@ def test_validate_flags_broken_scrapes():
 
     empty = {"season": "2026-27", "races": [], "best_athletes": []}
     assert ud.validate_season(empty, {"races": []}, None, expected_events=3)
+
+
+# ---------------------------------------------------------- club vs previous season
+
+def _race(rid, gp_key, rank, pts, athletes, clubs=10):
+    rankings = [{"posicao": i, "clube": f"Clube {i}", "pontos": 100.0 - i} for i in range(1, clubs + 1)]
+    if rank is not None:
+        rankings[rank - 1] = {"posicao": rank, "clube": "SIMECQ", "pontos": pts, "simecq": True}
+    return {"id": rid, "gp_key": gp_key, "event_date": "01/12/2025", "club_rankings": rankings,
+            "simecq_results": [_res(f"A{i}", "M 40", i + 1, "00:05:00:0s") for i in range(athletes)]}
+
+
+def test_club_prev_season_same_gp():
+    prev = {"races": [_race("gp-caxias", "caxias", 8, 120.0, 30, clubs=38),
+                      _race("gp-leiao", "leiao", 5, 90.0, 20)]}
+    cur = {"races": [_race("gp-caxias-1", "caxias", 6, 145.0, 40, clubs=41),
+                     _race("gp-leiao-1", "leiao", 7, 80.0, 18),
+                     _race("gp-novo-1", "novo", 3, 50.0, 10)]}
+    ud.add_club_prev_season(cur, prev)
+    caxias, leiao, novo = (r["club_prev_season"] for r in cur["races"])
+
+    assert caxias == {"race_id": "gp-caxias", "event_date": "01/12/2025", "posicao": 8, "pontos": 120.0,
+                      "atletas": 30, "clubes": 38, "delta_posicao": 2, "delta_pontos": 25.0, "delta_atletas": 10}
+    assert (leiao["delta_posicao"], leiao["delta_pontos"], leiao["delta_atletas"]) == (-2, -10.0, -2)
+    assert novo is None  # GP didn't exist last season
+
+
+def test_club_prev_season_missing_data():
+    # SIMECQ absent last season; no previous season at all
+    prev = {"races": [_race("gp-caxias", "caxias", None, 0, 0)]}
+    cur = {"races": [_race("gp-caxias-1", "caxias", 6, 145.0, 40)]}
+    assert ud.add_club_prev_season(cur, prev)["races"][0]["club_prev_season"] is None
+    assert ud.add_club_prev_season(cur, None)["races"][0]["club_prev_season"] is None
+
+    # athletes raced but SIMECQ isn't in the Colectivo sheet: points from athletes, no rank delta
+    prev = {"races": [_race("gp-caxias", "caxias", None, 0, 3)]}
+    for a in prev["races"][0]["simecq_results"]:
+        a["pontos"] = 2.0
+    got = ud.add_club_prev_season(cur, prev)["races"][0]["club_prev_season"]
+    assert (got["posicao"], got["pontos"], got["delta_posicao"], got["delta_atletas"]) == (None, 6.0, None, 37)

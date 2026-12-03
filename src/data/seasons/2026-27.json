@@ -337,12 +337,12 @@
         },
         {
           "escalao": "F 50",
-          "posicao": 4,
+          "posicao": 3,
           "dorsal": "951",
           "nome": "Ana Coelho",
           "athlete_key": "ana coelho",
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 10.0,
+          "pontos": 11.0,
           "tempo": "00:06:27:310s",
           "prova": "Prova 10",
           "prev_season": {
@@ -352,7 +352,7 @@
             "posicao": 6,
             "tempo": "00:06:43:330s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-            "delta_posicao": 2,
+            "delta_posicao": 3,
             "delta_tempo_s": -16.02,
             "mudou_escalao": false,
             "mesmo_percurso": true
@@ -360,7 +360,7 @@
         },
         {
           "escalao": "F 50",
-          "posicao": 35,
+          "posicao": 34,
           "dorsal": "976",
           "nome": "Cristina Oliveira",
           "athlete_key": "cristina oliveira",
@@ -375,7 +375,7 @@
             "posicao": 36,
             "tempo": "00:08:26:500s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-            "delta_posicao": 1,
+            "delta_posicao": 2,
             "delta_tempo_s": 20.8,
             "mudou_escalao": true,
             "mesmo_percurso": true
@@ -733,17 +733,17 @@
         {
           "posicao": 1,
           "clube": "Associação Desportiva NucleOeiras - ADNO",
-          "pontos": 788.0
+          "pontos": 790.0
         },
         {
           "posicao": 2,
           "clube": "Linda-a-Pastora Sporting Clube",
-          "pontos": 518.0
+          "pontos": 523.0
         },
         {
           "posicao": 3,
           "clube": "Grupo Musical 1º Dezembro Queijas",
-          "pontos": 479.0
+          "pontos": 480.0
         },
         {
           "posicao": 4,
@@ -753,12 +753,12 @@
         {
           "posicao": 5,
           "clube": "Grupo Recreativo e Desportivo “Os Fixes”",
-          "pontos": 230.0
+          "pontos": 223.0
         },
         {
           "posicao": 6,
           "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-          "pontos": 147.0,
+          "pontos": 148.0,
           "simecq": true
         },
         {
@@ -769,7 +769,7 @@
         {
           "posicao": 8,
           "clube": "Grupo Recreativo Cultural e Desportivo de Leião",
-          "pontos": 136.0
+          "pontos": 133.0
         },
         {
           "posicao": 9,
@@ -779,7 +779,7 @@
         {
           "posicao": 10,
           "clube": "Sociedade de Educação e Recreio \"Os Unidos de Leceia\"",
-          "pontos": 123.0
+          "pontos": 122.0
         },
         {
           "posicao": 11,
@@ -809,7 +809,7 @@
         {
           "posicao": 16,
           "clube": "Associação de Moradores 18 de Maio",
-          "pontos": 64.0
+          "pontos": 65.0
         },
         {
           "posicao": 17,
@@ -819,7 +819,7 @@
         {
           "posicao": 18,
           "clube": "Nova Morada Lynx",
-          "pontos": 47.0
+          "pontos": 48.0
         },
         {
           "posicao": 19,
@@ -828,12 +828,12 @@
         },
         {
           "posicao": 20,
-          "clube": "Associação de Pára-quedistas Tejo-Norte",
-          "pontos": 36.0
+          "clube": "Núcleo do Sporting Clube de Portugal de Minde",
+          "pontos": 37.0
         },
         {
           "posicao": 21,
-          "clube": "Núcleo do Sporting Clube de Portugal de Minde",
+          "clube": "Associação de Pára-quedistas Tejo-Norte",
           "pontos": 36.0
         },
         {
@@ -849,7 +849,7 @@
         {
           "posicao": 24,
           "clube": "ADR \"O Relâmpago\"",
-          "pontos": 26.0
+          "pontos": 27.0
         },
         {
           "posicao": 25,
@@ -888,8 +888,8 @@
         },
         {
           "posicao": 32,
-          "clube": "GRD Fixes",
-          "pontos": 6.0
+          "clube": "Correr Queluz",
+          "pontos": 8.0
         },
         {
           "posicao": 33,
@@ -903,37 +903,43 @@
         },
         {
           "posicao": 35,
-          "clube": "Correr Queluz",
-          "pontos": 3.0
-        },
-        {
-          "posicao": 36,
           "clube": "Team el Comandante",
           "pontos": 2.0
         },
         {
-          "posicao": 37,
+          "posicao": 36,
           "clube": "PASTOR RACING",
           "pontos": 1.0
         }
-      ]
+      ],
+      "club_prev_season": {
+        "race_id": "gp-milha-de-queijas",
+        "event_date": "01/12/2025",
+        "posicao": 10,
+        "pontos": 145.0,
+        "atletas": 40,
+        "clubes": 38,
+        "delta_posicao": 4,
+        "delta_pontos": 3.0,
+        "delta_atletas": -2
+      }
     }
   ],
   "overall_club_rankings": [
     {
       "posicao": 1,
       "clube": "Associação Desportiva NucleOeiras - ADNO",
-      "pontos": 788.0
+      "pontos": 790.0
     },
     {
       "posicao": 2,
       "clube": "Linda-a-Pastora Sporting Clube",
-      "pontos": 518.0
+      "pontos": 523.0
     },
     {
       "posicao": 3,
       "clube": "Grupo Musical 1º Dezembro Queijas",
-      "pontos": 479.0
+      "pontos": 480.0
     },
     {
       "posicao": 4,
@@ -943,12 +949,12 @@
     {
       "posicao": 5,
       "clube": "Grupo Recreativo e Desportivo “Os Fixes”",
-      "pontos": 230.0
+      "pontos": 223.0
     },
     {
       "posicao": 6,
       "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-      "pontos": 147.0,
+      "pontos": 148.0,
       "simecq": true
     },
     {
@@ -959,7 +965,7 @@
     {
       "posicao": 8,
       "clube": "Grupo Recreativo Cultural e Desportivo de Leião",
-      "pontos": 136.0
+      "pontos": 133.0
     },
     {
       "posicao": 9,
@@ -969,7 +975,7 @@
     {
       "posicao": 10,
       "clube": "Sociedade de Educação e Recreio \"Os Unidos de Leceia\"",
-      "pontos": 123.0
+      "pontos": 122.0
     },
     {
       "posicao": 11,
@@ -999,7 +1005,7 @@
     {
       "posicao": 16,
       "clube": "Associação de Moradores 18 de Maio",
-      "pontos": 64.0
+      "pontos": 65.0
     },
     {
       "posicao": 17,
@@ -1009,7 +1015,7 @@
     {
       "posicao": 18,
       "clube": "Nova Morada Lynx",
-      "pontos": 47.0
+      "pontos": 48.0
     },
     {
       "posicao": 19,
@@ -1018,12 +1024,12 @@
     },
     {
       "posicao": 20,
-      "clube": "Associação de Pára-quedistas Tejo-Norte",
-      "pontos": 36.0
+      "clube": "Núcleo do Sporting Clube de Portugal de Minde",
+      "pontos": 37.0
     },
     {
       "posicao": 21,
-      "clube": "Núcleo do Sporting Clube de Portugal de Minde",
+      "clube": "Associação de Pára-quedistas Tejo-Norte",
       "pontos": 36.0
     },
     {
@@ -1039,7 +1045,7 @@
     {
       "posicao": 24,
       "clube": "ADR \"O Relâmpago\"",
-      "pontos": 26.0
+      "pontos": 27.0
     },
     {
       "posicao": 25,
@@ -1078,8 +1084,8 @@
     },
     {
       "posicao": 32,
-      "clube": "GRD Fixes",
-      "pontos": 6.0
+      "clube": "Correr Queluz",
+      "pontos": 8.0
     },
     {
       "posicao": 33,
@@ -1093,21 +1099,38 @@
     },
     {
       "posicao": 35,
-      "clube": "Correr Queluz",
-      "pontos": 3.0
-    },
-    {
-      "posicao": 36,
       "clube": "Team el Comandante",
       "pontos": 2.0
     },
     {
-      "posicao": 37,
+      "posicao": 36,
       "clube": "PASTOR RACING",
       "pontos": 1.0
     }
   ],
   "best_athletes": [
+    {
+      "athlete_key": "ana coelho",
+      "dorsal": "951",
+      "nome": "Ana Coelho",
+      "pontos": 11.0,
+      "participacoes": 1,
+      "escalao": "F 50",
+      "posicao_escalao": 3,
+      "pontos_falta_proximo": 2.0,
+      "prev_season_summary": {
+        "gps_comparaveis": 1,
+        "melhorou_posicao": 1,
+        "piorou_posicao": 0,
+        "media_delta_posicao": 3.0,
+        "media_delta_tempo_s": -16.02,
+        "participacoes": 9,
+        "escalao": "F 50",
+        "posicao_escalao": 7,
+        "pontos": 71.0,
+        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
+      }
+    },
     {
       "athlete_key": "beatriz rosado silva",
       "dorsal": "962",
@@ -1138,28 +1161,6 @@
         "escalao": "F 65",
         "posicao_escalao": 3,
         "pontos": 119.0,
-        "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
-      }
-    },
-    {
-      "athlete_key": "ana coelho",
-      "dorsal": "951",
-      "nome": "Ana Coelho",
-      "pontos": 10.0,
-      "participacoes": 1,
-      "escalao": "F 50",
-      "posicao_escalao": 4,
-      "pontos_falta_proximo": 1.0,
-      "prev_season_summary": {
-        "gps_comparaveis": 1,
-        "melhorou_posicao": 1,
-        "piorou_posicao": 0,
-        "media_delta_posicao": 2.0,
-        "media_delta_tempo_s": -16.02,
-        "participacoes": 9,
-        "escalao": "F 50",
-        "posicao_escalao": 7,
-        "pontos": 71.0,
         "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)"
       }
     },
@@ -1704,7 +1705,7 @@
         "gps_comparaveis": 1,
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
-        "media_delta_posicao": 1.0,
+        "media_delta_posicao": 2.0,
         "media_delta_tempo_s": 20.8,
         "participacoes": 9,
         "escalao": "F 45",
@@ -1913,5 +1914,5 @@
     }
   ],
   "prev_season": "2025-26",
-  "updated_at": "2026-12-02T20:08:43Z"
+  "updated_at": "2026-12-03T21:50:53Z"
 }

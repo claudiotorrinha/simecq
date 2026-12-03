@@ -4,7 +4,7 @@ import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGri
 import { formatSeason, athleteId, formatRaceLabel, formatEventDate, shortenEscalaoLabel, formatAthleteWithDorsal, parseRaceTime, compareEscalao } from '../lib/format';
 import { tooltipTheme, tooltipLabelStyle, tooltipItemStyle } from '../lib/chartTheme';
 import { useIsMobile } from '../lib/useIsMobile';
-import { DeltaPos, DeltaTime } from './Delta';
+import { DeltaPos, DeltaTime, KpiVsPrev } from './Delta';
 import { TableScroll } from './TableScroll';
 import { renderMedal } from './Medal';
 
@@ -43,6 +43,12 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
 
   const overallClubObj = data.overall_club_rankings.find(c => c.simecq);
   const sGlobalRank = overallClubObj ? overallClubObj.posicao : 'N/A';
+
+  // Club in the same GP last season (club_prev_season is attached by update_data.py)
+  const clubPrev = raceData.club_prev_season;
+  const clubPrevTitle = clubPrev && data.prev_season
+    ? `Mesmo GP em ${formatSeason(data.prev_season)} (${formatEventDate(clubPrev.event_date)})`
+    : undefined;
 
   const isFemaleEscalao = (esc) => /\bF\b|feminino/i.test(esc);
   const femalePoints = raceData.simecq_results.filter(a => isFemaleEscalao(a.escalao)).reduce((s, a) => s + a.pontos, 0);
@@ -193,16 +199,19 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
           <div className="item-title"><Activity size={16} /> Pontuação Etapa</div>
           <div className="kpi-value">{Math.round(totalPoints)}</div>
           <div className="kpi-subtext">Pontos combinados</div>
+          {clubPrev && <KpiVsPrev delta={clubPrev.delta_pontos} unit="pts" prevText={`${Math.round(clubPrev.pontos)} pts`} title={clubPrevTitle} />}
         </div>
         <div className="bento-item" style={{ gridColumn: kpiSpan }}>
           <div className="item-title"><Users size={16} /> Atletas</div>
           <div className="kpi-value">{partCount}</div>
           <div className="kpi-subtext">Total em competição</div>
+          {clubPrev && <KpiVsPrev delta={clubPrev.delta_atletas} prevText={`${clubPrev.atletas} atletas`} title={clubPrevTitle} />}
         </div>
         <div className="bento-item" style={{ gridColumn: kpiSpan }}>
           <div className="item-title"><Trophy size={16} /> Rank Clube</div>
           <div className="kpi-value">#{sRankThisRace}</div>
           <div className="kpi-subtext">Geral: #{sGlobalRank}</div>
+          {clubPrev && <KpiVsPrev delta={clubPrev.delta_posicao} unit={Math.abs(clubPrev.delta_posicao) === 1 ? 'lugar' : 'lugares'} prevText={`#${clubPrev.posicao} de ${clubPrev.clubes}`} title={clubPrevTitle} />}
         </div>
         {showVsPrev && (
           <div className="bento-item" style={{ gridColumn: kpiSpan }}>

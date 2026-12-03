@@ -30,3 +30,19 @@ export const DeltaTime = ({ prev }) => {
     </span>
   );
 };
+
+// One line under a club KPI card: change vs the same GP last season
+// (`club_prev_season`, computed in update_data.py). Positive delta = better.
+const formatPoints = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1)).replace('.', ',');
+
+export const KpiVsPrev = ({ delta, unit, prevText, title }) => {
+  if (delta === null || delta === undefined) return null;
+  const cls = delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : 'delta-eq';
+  const value = delta === 0 ? '= igual' : `${delta > 0 ? '▲' : '▼'} ${formatPoints(Math.abs(delta))}${unit ? ` ${unit}` : ''}`;
+  return (
+    <div className="kpi-vs" title={title}>
+      <span className={`delta ${cls}`}>{value}</span>
+      <span className="kpi-vs-label"> vs época anterior ({prevText})</span>
+    </div>
+  );
+};

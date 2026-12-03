@@ -98,6 +98,7 @@ Each run does pytest → scraper → commit `data:` (only if something changed) 
 
     If the Normas change in a new edition, update `distance_band()`.
 - `best_athletes[].prev_season_summary` summarizes this per athlete and adds the previous season's final classification.
+- **Club vs previous season** (`add_club_prev_season()`): each race gets `club_prev_season`, which is SIMECQ in the same GP (`gp_key`) the previous season, read from the previous season's JSON (the archive has no club rankings). Fields: `posicao`, `pontos` (official Colectivo sheet), `atletas` (SIMECQ athletes in that GP), `clubes` (clubs ranked), and `delta_posicao` (`prev - cur`, positive = better rank), `delta_pontos` and `delta_atletas` (this year minus last year). It is `null` when the GP didn't exist last season or SIMECQ didn't race it. The Vista da Etapa shows it under the three club KPI cards.
 - **Homonyms:** a match is rejected if the gender changes or the athlete moves *down* an age group (`_plausible_same_person`). If it is still ambiguous, there is no comparison.
 - `posicao` is the position **within the escalão** at that GP.
 
