@@ -1,8 +1,8 @@
-import { Medal } from 'lucide-react';
+import { ordinal } from '../lib/format';
 
-export const renderMedal = (pos) => {
-  if (pos === 1) return <span className="flex-align text-success"><Medal size={16} /> 1º</span>;
-  if (pos === 2) return <span className="flex-align" style={{ color: '#cbd5e1' }}><Medal size={16} /> 2º</span>;
-  if (pos === 3) return <span className="flex-align" style={{ color: '#b45309' }}><Medal size={16} /> 3º</span>;
-  return <span style={{ opacity: 0.5 }}>{pos}º</span>;
-};
+// Position badge; 1.º/2.º/3.º get a podium colour.
+export function Position({ value }) {
+  if (value === null || value === undefined || value === 9999) return <span className="pos muted">—</span>;
+  const podium = value >= 1 && value <= 3 ? ` pos-${value}` : '';
+  return <span className={`pos${podium}`}>{ordinal(value)}</span>;
+}

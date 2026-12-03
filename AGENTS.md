@@ -22,11 +22,11 @@ The pieces:
 | `data/events_index.json` | Cache of discovered events (slug → event_id, date, season, gp_key). |
 | `data/athlete_aliases.json` | Optional: `{"Name as written in one year": "Canonical name"}` to join athletes across seasons. |
 | `src/App.jsx` | Shell only: header, season picker, tabs, routing. |
-| `src/components/` | `RaceStatsView`, `OverallStatsView`, `AthleteStatsView`, and small shared pieces (`Delta`, `TableScroll`, `ClubFilterBar`, `Medal`). |
+| `src/components/` | `RaceStatsView`, `OverallStatsView`, `AthleteStatsView`, `SeasonStrip` (GP timeline that picks the race), and small shared pieces (`Delta`, `TableScroll`, `ClubFilterBar`, `Medal` → `Position` badge, `SortTh`, `AthleteName`). |
 | `src/lib/format.js` | Formatting helpers (`athleteId`, `formatSeason`, `formatRaceLabel`, `formatUpdatedAt`, escalão sorting…). |
 | `src/lib/seasons.js` | Loads season JSON on demand (`import.meta.glob`), `DEFAULT_SEASON` from `index.json`. |
 | `src/lib/route.js` | Hash routing: `#/<season>/<etapa\|geral\|atleta>/<race id \| athlete slug>`. The athlete slug is `athlete_key` with spaces → `-`. |
-| `src/index.css` | Styles and theme variables (dark/light). |
+| `src/index.css` | Styles and theme tokens (dark/light). Identity from the club crest: forest green, the gator's yellow (`--yellow`, for selection and focus only), Anybody for display and numbers, Atkinson Hyperlegible Next for text (fonts linked in `index.html`). Charts use the same tokens via `var(--…)`. |
 | `tests/` | pytest tests for the scraper (no network). |
 | `.tmp/` | Temporary Excel files. Can be deleted. |
 | `skills/` | Skills for AI agents. They are not part of the app. |

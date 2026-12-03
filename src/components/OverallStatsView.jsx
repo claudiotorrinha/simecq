@@ -1,12 +1,99 @@
 import { useState } from 'react';
-import { Trophy, Star, Hash } from 'lucide-react';
 import { ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line } from 'recharts';
-import { formatRaceLabel, shortenEscalaoLabel, formatAthleteWithDorsal, compareEscalao } from '../lib/format';
-import { tooltipTheme, tooltipLabelStyle, tooltipItemStyle } from '../lib/chartTheme';
+import { formatRaceLabel, shortenEscalaoLabel, compareEscalao, ordinal, formatNumber } from '../lib/format';
+import { tooltipTheme, tooltipLabelStyle, tooltipItemStyle, axisTick, CLUB_PALETTE } from '../lib/chartTheme';
 import { useIsMobile } from '../lib/useIsMobile';
 import { TableScroll } from './TableScroll';
-import { renderMedal } from './Medal';
+import { Position } from './Medal';
 import { ClubFilterBar } from './ClubFilterBar';
+import { SortTh } from './SortTh';
+import { AthleteName } from './AthleteName';
+
+const TOP_ESCALAO = 15; // highlighted rows: top 15 of the escalão
+
+// Dot renderer that also writes the value next to the line's last point.
+// (Recharts 3 `label` on <Line> doesn't reach the DOM here, so the value is drawn with the dot.)
+const makeDot = ({ lastIndex, color, formatter, dimmed, isSim }) => function ClubDot({ cx, cy, index, value }) {
+  if (cx == null || cy == null || value == null) return <g key={`dot-${index}`} />;
+  const r = isSim ? 5 : 3;
+  return (
+    <g key={`dot-${index}`} opacity={dimmed ? 0.12 : 1}>
+      <circle cx={cx} cy={cy} r={r} fill={color} stroke={isSim ? 'var(--panel)' : 'none'} strokeWidth={isSim ? 2 : 0} />
+      {index === lastIndex && (
+        <text
+          x={cx + 9}
+          y={cy}
+          fill={color}
+          fontSize={isSim ? 13 : 11}
+          fontWeight={isSim ? 800 : 700}
+          dominantBaseline="middle"
+          style={{ pointerEvents: 'none', paintOrder: 'stroke', stroke: 'var(--panel)', strokeWidth: 4 }}
+        >
+          {formatter(value)}
+        </text>
+      )}
+    </g>
+  );
+};
+
+function ClubLineChart({ title, mode, onModeChange, chartData, keyFor, clubs, activeClubs, hoveredClub, onHover, getColor, getShort, isSimecq, isMobile }) {
+  const fmt = mode === 'position' ? (v) => `${v}.º` : (v) => v;
+  return (
+    <div className="panel">
+      <div className="section-head">
+        <h4 className="section-title">{title}</h4>
+        <div className="segmented" role="group" aria-label={`${title}: mostrar`}>
+          <button type="button" className={`segmented-btn${mode === 'position' ? ' active' : ''}`} aria-pressed={mode === 'position'} onClick={() => onModeChange('position')}>Lugar</button>
+          <button type="button" className={`segmented-btn${mode === 'points' ? ' active' : ''}`} aria-pressed={mode === 'points'} onClick={() => onModeChange('points')}>Pontos</button>
+        </div>
+      </div>
+      <div className="chart-box" style={{ height: 280 }}>
+        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+          <LineChart data={chartData} margin={{ top: 8, right: 44, bottom: 4, left: 0 }}>
+            <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
+            <XAxis dataKey="raceName" stroke="var(--rule)" tick={{ ...axisTick, fontSize: isMobile ? 10 : 12 }} />
+            <YAxis
+              reversed={mode === 'position'}
+              domain={mode === 'position' ? [1, 'dataMax'] : [0, 'auto']}
+              stroke="var(--rule)"
+              tick={axisTick}
+              allowDecimals={false}
+              width={36}
+              tickFormatter={mode === 'position' ? (v) => `${v}.º` : undefined}
+            />
+            <Tooltip
+              contentStyle={tooltipTheme}
+              itemStyle={tooltipItemStyle}
+              labelStyle={tooltipLabelStyle}
+              formatter={(value, name) => [fmt(value), getShort(name)]}
+              itemSorter={(item) => (mode === 'position' ? item.value : -item.value)}
+            />
+            {clubs.map((club, idx) => {
+              if (!activeClubs.has(club.clube)) return null;
+              const isSim = isSimecq(club.clube);
+              const dimmed = hoveredClub && hoveredClub !== club.clube;
+              const color = getColor(club.clube, idx);
+              return (
+                <Line
+                  key={club.clube}
+                  type="monotone"
+                  dataKey={keyFor(club.clube)}
+                  stroke={color}
+                  strokeWidth={isSim ? (hoveredClub === club.clube ? 5 : 3.5) : (hoveredClub === club.clube ? 3 : 1.75)}
+                  strokeOpacity={dimmed ? 0.12 : 1}
+                  dot={makeDot({ lastIndex: chartData.length - 1, color, formatter: fmt, dimmed, isSim })}
+                  activeDot={{ r: isSim ? 7 : 5, onMouseEnter: () => onHover(club.clube), onMouseLeave: () => onHover(null) }}
+                  name={club.clube}
+                  connectNulls
+                />
+              );
+            })}
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+}
 
 export function OverallStatsView({ data }) {
   const [classificationView, setClassificationView] = useState('general');
@@ -23,77 +110,32 @@ export function OverallStatsView({ data }) {
     );
   });
   const [hoveredClub, setHoveredClub] = useState(null);
+  const isMobile = useIsMobile();
+
   const toggleClub = (name) => setActiveClubs(prev => {
     const next = new Set(prev);
     if (next.has(name)) next.delete(name); else next.add(name);
     return next;
   });
 
-  // Renders a permanent value label at the last (rightmost) data point of a line
-  const makeEndLabel = (dataLength, color, formatter, dimmed, emphasize = false) => ({ x, y, value, index }) => {
-    if (index !== dataLength - 1 || value == null) return null;
-    const labelText = formatter(value);
-    const fontSize = emphasize ? 12 : 10;
-    const labelX = x + 8;
-    const labelOpacity = emphasize ? 1 : (dimmed ? 0.15 : 1);
-    const textLength = String(labelText).length;
-    const labelWidth = emphasize
-      ? Math.max(18, textLength * fontSize * 0.45 + 6)
-      : 0;
-
-    return (
-      <g>
-        {emphasize && (
-          <rect
-            x={labelX - 4}
-            y={y - fontSize / 2 - 3}
-            width={labelWidth}
-            height={fontSize + 6}
-            rx={4}
-            fill="var(--background)"
-            opacity={0.92}
-          />
-        )}
-        <text
-          x={labelX}
-          y={y}
-          fill={color}
-          fontSize={fontSize}
-          fontWeight={emphasize ? 800 : 700}
-          dominantBaseline="middle"
-          style={{
-            pointerEvents: 'none',
-            opacity: labelOpacity,
-            paintOrder: emphasize ? 'stroke' : undefined,
-            stroke: emphasize ? 'var(--background)' : undefined,
-            strokeWidth: emphasize ? 4 : undefined,
-          }}
-        >
-          {labelText}
-        </text>
-      </g>
-    );
-  };
-  const isMobile = useIsMobile();
   // `simecq` flag is set by update_data.py (is_simecq); club names can differ slightly per race
   const simecqNames = new Set(
     [...data.overall_club_rankings, ...data.races.flatMap((race) => race.club_rankings)]
       .filter((club) => club.simecq)
       .map((club) => club.clube)
   );
-  const simecqClub = data.overall_club_rankings.find((club) => club.simecq);
-  const top10Clubs = [...data.overall_club_rankings].sort((a, b) => a.posicao - b.posicao).slice(0, 10);
-
-  const CLUB_PALETTE = ['#3b82f6', '#f59e0b', '#8b5cf6', '#06b6d4', '#f97316', '#ec4899', '#84cc16', '#14b8a6', '#ef4444', '#a78bfa'];
   const isSimecq = (name) => simecqNames.has(name);
-  const getClubColor = (clubName, index) => isSimecq(clubName) ? '#22c55e' : CLUB_PALETTE[index % CLUB_PALETTE.length];
+  const sortedClubs = [...data.overall_club_rankings].sort((a, b) => a.posicao - b.posicao);
+  const simecqClub = sortedClubs.find((club) => club.simecq);
+  const top10Clubs = sortedClubs.slice(0, 10);
+
+  const getClubColor = (clubName, index) => (isSimecq(clubName) ? 'var(--club)' : CLUB_PALETTE[index % CLUB_PALETTE.length]);
   const getShortName = (clubName) => {
     if (isSimecq(clubName)) return 'SIMECQ';
-    const low = clubName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const low = clubName.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     if (low.includes('sporting')) return 'Linda-a-Pastora';
     if (low.includes('tejo')) return 'Run Tejo';
     if (low.includes('valejas') || low.includes('atletico')) return 'Valejas';
-
     const dash = clubName.match(/[-–]\s*([A-Z]{2,})$/);
     if (dash) return dash[1];
     const paren = clubName.match(/\(([A-Z]{2,})\)/);
@@ -105,7 +147,7 @@ export function OverallStatsView({ data }) {
 
   // Per-race chart data: position and points in each individual race
   const perRaceChartData = data.races.map(race => {
-    const entry = { raceName: formatRaceLabel(race.id) };
+    const entry = { raceName: formatRaceLabel(race.id).replace(/^GP\s+/, '') };
     top10Clubs.forEach(club => {
       const r = race.club_rankings.find(c => c.clube === club.clube);
       entry[`pos_${club.clube}`] = r?.posicao ?? null;
@@ -114,15 +156,13 @@ export function OverallStatsView({ data }) {
     return entry;
   });
 
-  // Cumulative chart data: running points total + global position after each race
+  // Cumulative chart data: running points total + position after each race
   const runningPts = {};
   const cumulativeChartData = data.races.map(race => {
-    race.club_rankings.forEach(c => {
-      runningPts[c.clube] = (runningPts[c.clube] || 0) + c.pontos;
-    });
+    race.club_rankings.forEach(c => { runningPts[c.clube] = (runningPts[c.clube] || 0) + c.pontos; });
     const sorted = Object.entries(runningPts).sort((a, b) => b[1] - a[1]);
     const posMap = Object.fromEntries(sorted.map(([clube], idx) => [clube, idx + 1]));
-    const entry = { raceName: formatRaceLabel(race.id) };
+    const entry = { raceName: formatRaceLabel(race.id).replace(/^GP\s+/, '') };
     top10Clubs.forEach(club => {
       entry[`cumpts_${club.clube}`] = runningPts[club.clube] || 0;
       entry[`cumpos_${club.clube}`] = posMap[club.clube] || null;
@@ -130,79 +170,60 @@ export function OverallStatsView({ data }) {
     return entry;
   });
 
+  // Headline numbers
+  const clubAbove = simecqClub && sortedClubs.find(c => c.posicao === simecqClub.posicao - 1);
+  const clubBelow = simecqClub && sortedClubs.find(c => c.posicao === simecqClub.posicao + 1);
+  const racesWithSimecq = data.races.filter(r => r.simecq_results.length > 0).length || 1;
+  const avgAthletes = data.races.reduce((s, r) => s + r.simecq_results.length, 0) / racesWithSimecq;
+  const avgPoints = data.races.reduce((s, r) => s + r.simecq_results.reduce((ps, a) => ps + a.pontos, 0), 0) / racesWithSimecq;
+
   const byEsc = {};
-  data.best_athletes.forEach(a => { if (!byEsc[a.escalao]) byEsc[a.escalao] = []; byEsc[a.escalao].push(a); });
+  data.best_athletes.forEach(a => { (byEsc[a.escalao] ||= []).push(a); });
 
-  const generalRanking = [...data.best_athletes];
-
-  const sortedGeneralRanking = [...generalRanking].sort((a, b) => {
+  const sortedGeneralRanking = [...data.best_athletes].sort((a, b) => {
     if (a[generalSortField] < b[generalSortField]) return generalSortAsc ? -1 : 1;
     if (a[generalSortField] > b[generalSortField]) return generalSortAsc ? 1 : -1;
     return a.posicao_escalao - b.posicao_escalao || b.pontos - a.pontos;
   });
 
-  const colPos = { width: '12%' };
-  const colName = { width: '48%' };
-  const colPts = { width: '20%' };
-  const colPart = { width: '20%' };
-  const colEsc = { width: '24%' };
-
   const handleGeneralSort = (field) => {
-    setGeneralSortAsc((currentDirection) => (
-      generalSortField === field ? !currentDirection : field === 'posicao_escalao'
-    ));
+    setGeneralSortAsc((currentDirection) => (generalSortField === field ? !currentDirection : field === 'posicao_escalao'));
     setGeneralSortField(field);
   };
+  const sortProps = { sortField: generalSortField, sortAsc: generalSortAsc, onSort: handleGeneralSort };
 
-  const generalSortArrow = (field) => {
-    if (generalSortField !== field) return ' ↕';
-    return generalSortAsc ? ' ↑' : ' ↓';
+  const chartProps = {
+    clubs: top10Clubs, activeClubs, hoveredClub, onHover: setHoveredClub,
+    getColor: getClubColor, getShort: getShortName, isSimecq, isMobile,
   };
 
   return (
-    <div className="bento-grid">
-      <div className="bento-item" style={{ gridColumn: 'span 12' }}>
-        <div className="item-title"><Trophy size={16} /> Top 10 Clubes — Visão Geral</div>
-        {simecqClub && (() => {
-          const sortedClubs = [...data.overall_club_rankings].sort((a, b) => a.posicao - b.posicao);
-          const clubAbove = sortedClubs.find(c => c.posicao === simecqClub.posicao - 1);
-          const pointsToClimb = clubAbove ? Math.ceil(clubAbove.pontos - simecqClub.pontos) : null;
-          const racesWithSimecq = data.races.filter(r => r.simecq_results.length > 0).length;
-          const avgAthletes = (data.races.reduce((s, r) => s + r.simecq_results.length, 0) / racesWithSimecq).toFixed(1);
-          const avgPoints = Math.round(data.races.reduce((s, r) => s + r.simecq_results.reduce((ps, a) => ps + a.pontos, 0), 0) / racesWithSimecq);
-          return (
-            <div className="simecq-stats-bar">
-              <div className="simecq-stat">
-                <span className="simecq-stat-value">{Math.round(simecqClub.pontos)}</span>
-                <span className="simecq-stat-label">Pontos do clube</span>
-              </div>
-              <div className="simecq-stat-divider" />
-              <div className="simecq-stat">
-                <span className="simecq-stat-value">#{simecqClub.posicao}</span>
-                <span className="simecq-stat-label">Posição atual</span>
-              </div>
-              <div className="simecq-stat-divider" />
-              <div className="simecq-stat">
-                <span className="simecq-stat-value simecq-stat-climb">
-                  {pointsToClimb !== null ? `+${pointsToClimb}` : '—'}
-                </span>
-                <span className="simecq-stat-label">Pts p/ subir posição</span>
-              </div>
-              <div className="simecq-stat-divider" />
-              <div className="simecq-stat">
-                <span className="simecq-stat-value">{avgAthletes}</span>
-                <span className="simecq-stat-label">Média atletas / etapa</span>
-              </div>
-              <div className="simecq-stat-divider" />
-              <div className="simecq-stat">
-                <span className="simecq-stat-value">{avgPoints}</span>
-                <span className="simecq-stat-label">Média pontos / etapa</span>
-              </div>
-            </div>
-          );
-        })()}
+    <>
+      {simecqClub ? (
+        <section aria-labelledby="standings-title">
+          <h2 id="standings-title" className="standings-hero">
+            {ordinal(simecqClub.posicao)} lugar entre {sortedClubs.length} clubes, com {formatNumber(Math.round(simecqClub.pontos))} pontos.
+          </h2>
+          <p className="standings-sub">
+            {clubAbove
+              ? `Faltam ${formatNumber(Math.ceil(clubAbove.pontos - simecqClub.pontos))} pontos para alcançar ${getShortName(clubAbove.clube)}, em ${ordinal(clubAbove.posicao)}.`
+              : clubBelow
+                ? `Lidera com ${formatNumber(Math.round(simecqClub.pontos - clubBelow.pontos))} pontos de vantagem sobre ${getShortName(clubBelow.clube)}.`
+                : 'Lidera a classificação de clubes.'}
+            {' '}Em média, {formatNumber(Math.round(avgAthletes * 10) / 10)} atletas e {formatNumber(Math.round(avgPoints))} pontos por etapa.
+          </p>
+        </section>
+      ) : (
+        <p className="state-msg">A SIMECQ ainda não aparece na classificação de clubes desta época.</p>
+      )}
 
-        {/* Shared club filter bar */}
+      <section className="section" aria-labelledby="clubs-title">
+        <div className="section-head">
+          <div>
+            <h3 id="clubs-title" className="section-title">Os 10 primeiros clubes, etapa a etapa</h3>
+            <p className="section-note">Escolha os clubes a comparar. A SIMECQ está sempre visível.</p>
+          </div>
+        </div>
         <ClubFilterBar
           clubs={top10Clubs}
           getColor={getClubColor}
@@ -213,144 +234,35 @@ export function OverallStatsView({ data }) {
           hoveredClub={hoveredClub}
           onHover={setHoveredClub}
         />
-
-        {/* Chart 1 — Per-race results */}
-        <div style={{ marginTop: '1.5rem' }}>
-          <div className="club-chart-header">
-            <span className="club-chart-title">Resultados por Etapa</span>
-            <div className="view-toggle">
-              <button className={`view-toggle-btn ${chart1View === 'position' ? 'active' : ''}`} onClick={() => setChart1View('position')}>Posição</button>
-              <button className={`view-toggle-btn ${chart1View === 'points' ? 'active' : ''}`} onClick={() => setChart1View('points')}>Pontos</button>
-            </div>
-          </div>
-          <div style={{ width: '100%', height: '280px', marginTop: '0.75rem' }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={perRaceChartData} margin={{ top: 8, right: 56, bottom: 8, left: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
-                <XAxis dataKey="raceName" stroke="var(--muted)" tick={{ fontSize: isMobile ? 8 : 10 }} />
-                <YAxis
-                  reversed={chart1View === 'position'}
-                  domain={chart1View === 'position' ? [1, 'dataMax'] : [0, 'auto']}
-                  stroke="var(--muted)"
-                  tick={{ fontSize: 10 }}
-                  allowDecimals={false}
-                  width={32}
-                  tickFormatter={chart1View === 'position' ? (v) => `${v}º` : undefined}
-                />
-                <Tooltip
-                  contentStyle={tooltipTheme}
-                  itemStyle={tooltipItemStyle}
-                  labelStyle={tooltipLabelStyle}
-                  formatter={(value, name) => {
-                    const clubName = name.replace(/^(pos|pts)_/, '');
-                    return [chart1View === 'position' ? `${value}º` : value, getShortName(clubName)];
-                  }}
-                  itemSorter={(item) => chart1View === 'position' ? item.value : -item.value}
-                />
-                {top10Clubs.map((club, idx) => {
-                  if (!activeClubs.has(club.clube)) return null;
-                  const isSim = isSimecq(club.clube);
-                  const dimmed = hoveredClub && hoveredClub !== club.clube;
-                  const color = getClubColor(club.clube, idx);
-                  const fmt1 = chart1View === 'position' ? v => `${v}º` : v => v;
-                  return (
-                    <Line
-                      key={club.clube}
-                      type="monotone"
-                      dataKey={chart1View === 'position' ? `pos_${club.clube}` : `pts_${club.clube}`}
-                      stroke={color}
-                      strokeWidth={isSim ? (hoveredClub === club.clube ? 5 : 3.5) : (hoveredClub === club.clube ? 3 : 1.5)}
-                      strokeOpacity={dimmed ? 0.12 : (isSim ? 1 : 0.85)}
-                      dot={isSim ? { r: 5, fill: '#22c55e', stroke: 'var(--background)', strokeWidth: 2 } : { r: 3, fillOpacity: dimmed ? 0.1 : 1 }}
-                      activeDot={{ r: isSim ? 8 : 6, onMouseEnter: () => setHoveredClub(club.clube), onMouseLeave: () => setHoveredClub(null) }}
-                      label={makeEndLabel(perRaceChartData.length, color, fmt1, dimmed, isSim)}
-                      name={club.clube}
-                      connectNulls
-                    />
-                  );
-                })}
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
+        <div className="chart-pair">
+          <ClubLineChart
+            title="Resultado em cada etapa"
+            mode={chart1View}
+            onModeChange={setChart1View}
+            chartData={perRaceChartData}
+            keyFor={(club) => `${chart1View === 'position' ? 'pos' : 'pts'}_${club}`}
+            {...chartProps}
+          />
+          <ClubLineChart
+            title="Acumulado da época"
+            mode={chart2View}
+            onModeChange={setChart2View}
+            chartData={cumulativeChartData}
+            keyFor={(club) => `${chart2View === 'position' ? 'cumpos' : 'cumpts'}_${club}`}
+            {...chartProps}
+          />
         </div>
+      </section>
 
-        {/* Chart 2 — Cumulative evolution */}
-        <div style={{ marginTop: '2rem' }}>
-          <div className="club-chart-header">
-            <span className="club-chart-title">Evolução Acumulada</span>
-            <div className="view-toggle">
-              <button className={`view-toggle-btn ${chart2View === 'position' ? 'active' : ''}`} onClick={() => setChart2View('position')}>Posição</button>
-              <button className={`view-toggle-btn ${chart2View === 'points' ? 'active' : ''}`} onClick={() => setChart2View('points')}>Pontos</button>
-            </div>
+      <section className="section" aria-labelledby="ranking-title">
+        <div className="section-head">
+          <div>
+            <h3 id="ranking-title" className="section-title">Classificação dos atletas</h3>
+            <p className="section-note">Lugar de cada atleta da SIMECQ na geral do seu escalão. A barra verde marca o top {TOP_ESCALAO}.</p>
           </div>
-          <div style={{ width: '100%', height: '280px', marginTop: '0.75rem' }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={cumulativeChartData} margin={{ top: 8, right: 56, bottom: 8, left: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
-                <XAxis dataKey="raceName" stroke="var(--muted)" tick={{ fontSize: isMobile ? 8 : 10 }} />
-                <YAxis
-                  reversed={chart2View === 'position'}
-                  domain={chart2View === 'position' ? [1, 'dataMax'] : [0, 'auto']}
-                  stroke="var(--muted)"
-                  tick={{ fontSize: 10 }}
-                  allowDecimals={false}
-                  width={32}
-                  tickFormatter={chart2View === 'position' ? (v) => `${v}º` : undefined}
-                />
-                <Tooltip
-                  contentStyle={tooltipTheme}
-                  itemStyle={tooltipItemStyle}
-                  labelStyle={tooltipLabelStyle}
-                  formatter={(value, name) => {
-                    const clubName = name.replace(/^(cumpos|cumpts)_/, '');
-                    return [chart2View === 'position' ? `${value}º` : value, getShortName(clubName)];
-                  }}
-                  itemSorter={(item) => chart2View === 'position' ? item.value : -item.value}
-                />
-                {top10Clubs.map((club, idx) => {
-                  if (!activeClubs.has(club.clube)) return null;
-                  const isSim = isSimecq(club.clube);
-                  const dimmed = hoveredClub && hoveredClub !== club.clube;
-                  const color = getClubColor(club.clube, idx);
-                  const fmt2 = chart2View === 'position' ? v => `${v}º` : v => v;
-                  return (
-                    <Line
-                      key={club.clube}
-                      type="monotone"
-                      dataKey={chart2View === 'position' ? `cumpos_${club.clube}` : `cumpts_${club.clube}`}
-                      stroke={color}
-                      strokeWidth={isSim ? (hoveredClub === club.clube ? 5 : 3.5) : (hoveredClub === club.clube ? 3 : 1.5)}
-                      strokeOpacity={dimmed ? 0.12 : (isSim ? 1 : 0.85)}
-                      dot={isSim ? { r: 5, fill: '#22c55e', stroke: 'var(--background)', strokeWidth: 2 } : { r: 3, fillOpacity: dimmed ? 0.1 : 1 }}
-                      activeDot={{ r: isSim ? 8 : 6, onMouseEnter: () => setHoveredClub(club.clube), onMouseLeave: () => setHoveredClub(null) }}
-                      label={makeEndLabel(cumulativeChartData.length, color, fmt2, dimmed, isSim)}
-                      name={club.clube}
-                      connectNulls
-                    />
-                  );
-                })}
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      <div className="bento-item" style={{ gridColumn: 'span 12' }}>
-        <div className="item-title"><Hash size={16} /> Classificações</div>
-        <div className="view-toggle-row">
-          <div className="view-toggle">
-            <button
-              className={`view-toggle-btn ${classificationView === 'general' ? 'active' : ''}`}
-              onClick={() => setClassificationView('general')}
-            >
-              Geral
-            </button>
-            <button
-              className={`view-toggle-btn ${classificationView === 'byEscalao' ? 'active' : ''}`}
-              onClick={() => setClassificationView('byEscalao')}
-            >
-              Por Escalão
-            </button>
+          <div className="segmented" role="group" aria-label="Organização da tabela">
+            <button type="button" className={`segmented-btn${classificationView === 'general' ? ' active' : ''}`} aria-pressed={classificationView === 'general'} onClick={() => setClassificationView('general')}>Todos</button>
+            <button type="button" className={`segmented-btn${classificationView === 'byEscalao' ? ' active' : ''}`} aria-pressed={classificationView === 'byEscalao'} onClick={() => setClassificationView('byEscalao')}>Por escalão</button>
           </div>
         </div>
 
@@ -359,50 +271,49 @@ export function OverallStatsView({ data }) {
             <table>
               <thead>
                 <tr>
-                  <th className="sortable-header" style={colPos} onClick={() => handleGeneralSort('posicao_escalao')}>Pos{generalSortArrow('posicao_escalao')}</th>
-                  <th style={colName}>Atleta</th>
-                  <th style={colEsc}>Escalão</th>
-                  <th className="sortable-header" style={colPts} onClick={() => handleGeneralSort('pontos')}>Pontos{generalSortArrow('pontos')}</th>
-                  <th className="sortable-header" style={colPart} onClick={() => handleGeneralSort('participacoes')}>Participações{generalSortArrow('participacoes')}</th>
+                  <SortTh label="Lugar" field="posicao_escalao" {...sortProps} />
+                  <th>Atleta</th>
+                  <th>Escalão</th>
+                  <SortTh label="Pontos" field="pontos" className="num" {...sortProps} />
+                  <SortTh label="Etapas" field="participacoes" className="num" {...sortProps} />
                 </tr>
               </thead>
               <tbody>
                 {sortedGeneralRanking.map((athlete) => (
-                  <tr key={`${athlete.dorsal}-${athlete.escalao}`} className={athlete.posicao_escalao <= 15 ? 'highlight-row' : ''}>
-                    <td>{renderMedal(athlete.posicao_escalao)}</td>
-                    <td>{formatAthleteWithDorsal(athlete)}</td>
+                  <tr key={`${athlete.athlete_key || athlete.dorsal}-${athlete.escalao}`} className={athlete.posicao_escalao <= TOP_ESCALAO ? 'highlight-row' : ''}>
+                    <td><Position value={athlete.posicao_escalao} /></td>
+                    <td className="cell-athlete"><AthleteName athlete={athlete} /></td>
                     <td>{shortenEscalaoLabel(athlete.escalao)}</td>
-                    <td>{athlete.pontos}</td>
-                    <td>{athlete.participacoes}</td>
+                    <td className="num">{athlete.pontos}</td>
+                    <td className="num">{athlete.participacoes}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </TableScroll>
         ) : (
-          Object.keys(byEsc).sort(compareEscalao).map(esc => {
-            const ats = [...byEsc[esc]].sort((a, b) => a.posicao_escalao - b.posicao_escalao);
-            return (
-              <div key={esc} className="escalao-section">
-                <div className="escalao-heading">{esc}</div>
-                <TableScroll>
-                  <table>
-                    <thead><tr><th style={colPos}>Pos</th><th style={colName}>Atleta</th><th style={colPts}>Pontos</th><th style={colPart}>Participações</th></tr></thead>
-                    <tbody>
-                      {ats.map((a, i) => (
-                        <tr key={i} className={a.posicao_escalao <= 15 ? 'highlight-row' : ''}>
-                          <td>{a.posicao_escalao <= 15 && <Star size={10} fill="var(--success)" stroke="none" style={{ marginRight: 4 }} />}{renderMedal(a.posicao_escalao)}</td>
-                          <td>{formatAthleteWithDorsal(a)}</td><td>{a.pontos}</td><td>{a.participacoes}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </TableScroll>
-              </div>
-            );
-          })
+          Object.keys(byEsc).sort(compareEscalao).map(esc => (
+            <div key={esc} className="escalao-group">
+              <h4 className="escalao-heading">{esc}</h4>
+              <TableScroll>
+                <table>
+                  <thead><tr><th>Lugar</th><th>Atleta</th><th className="num">Pontos</th><th className="num">Etapas</th></tr></thead>
+                  <tbody>
+                    {[...byEsc[esc]].sort((a, b) => a.posicao_escalao - b.posicao_escalao).map((a) => (
+                      <tr key={a.athlete_key || a.dorsal} className={a.posicao_escalao <= TOP_ESCALAO ? 'highlight-row' : ''}>
+                        <td><Position value={a.posicao_escalao} /></td>
+                        <td className="cell-athlete"><AthleteName athlete={a} /></td>
+                        <td className="num">{a.pontos}</td>
+                        <td className="num">{a.participacoes}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </TableScroll>
+            </div>
+          ))
         )}
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

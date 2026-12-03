@@ -4,9 +4,9 @@ import { formatDeltaSeconds } from '../lib/format';
 export const DeltaPos = ({ prev }) => {
   if (!prev) return <span className="delta delta-none">—</span>;
   const d = prev.delta_posicao;
-  if (d === 0) return <span className="delta delta-eq" title={`Igual: ${prev.posicao}º na época anterior`}>= 0</span>;
+  if (d === 0) return <span className="delta delta-eq" title={`Igual: ${prev.posicao}.º na época anterior`}>= 0</span>;
   return (
-    <span className={`delta ${d > 0 ? 'delta-up' : 'delta-down'}`} title={`${prev.posicao}º na época anterior`}>
+    <span className={`delta ${d > 0 ? 'delta-up' : 'delta-down'}`} title={`${prev.posicao}.º na época anterior`}>
       {d > 0 ? '▲' : '▼'} {Math.abs(d)}
     </span>
   );
@@ -31,7 +31,7 @@ export const DeltaTime = ({ prev }) => {
   );
 };
 
-// One line under a club KPI card: change vs the same GP last season
+// Line under a club score: change vs the same GP last season
 // (`club_prev_season`, computed in update_data.py). Positive delta = better.
 const formatPoints = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1)).replace('.', ',');
 
@@ -42,7 +42,7 @@ export const KpiVsPrev = ({ delta, unit, prevText, title }) => {
   return (
     <div className="kpi-vs" title={title}>
       <span className={`delta ${cls}`}>{value}</span>
-      <span className="kpi-vs-label"> vs época anterior ({prevText})</span>
+      <span>vs época anterior ({prevText})</span>
     </div>
   );
 };

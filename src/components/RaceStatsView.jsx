@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { Activity, Trophy, TrendingUp, Users, History } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell } from 'recharts';
-import { formatSeason, athleteId, formatRaceLabel, formatEventDate, shortenEscalaoLabel, formatAthleteWithDorsal, parseRaceTime, compareEscalao } from '../lib/format';
-import { tooltipTheme, tooltipLabelStyle, tooltipItemStyle } from '../lib/chartTheme';
+import { formatSeason, athleteId, formatRaceLabel, formatLongDate, formatEventDate, shortenEscalaoLabel, parseRaceTime, compareEscalao, ordinal, formatNumber } from '../lib/format';
+import { tooltipTheme, tooltipLabelStyle, tooltipItemStyle, axisTick } from '../lib/chartTheme';
 import { useIsMobile } from '../lib/useIsMobile';
 import { DeltaPos, DeltaTime, KpiVsPrev } from './Delta';
 import { TableScroll } from './TableScroll';
-import { renderMedal } from './Medal';
+import { Position } from './Medal';
+import { SortTh } from './SortTh';
+import { AthleteName } from './AthleteName';
+import { SeasonStrip } from './SeasonStrip';
+
+const isFemaleEscalao = (esc) => /\bF\b|feminino/i.test(esc);
 
 export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId, setSelectedRaceId }) {
   const [subTab, setSubTab] = useState('global');
@@ -18,31 +22,21 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
   const [vsPrevSortField, setVsPrevSortField] = useState('delta_posicao');
   const [vsPrevSortAsc, setVsPrevSortAsc] = useState(false);
   const isMobile = useIsMobile();
-  const yAxisWidth = isMobile ? 125 : 180;
 
-  const colPos = { width: '12%' };
-  const colName = { width: '43%' };
-  const colEsc = { width: '20%' };
-  const colTime = { width: '12.5%' };
-  const colPts = { width: '12.5%' };
-
-  const provasSet = new Set(raceData.simecq_results.map(a => a.prova || "Desconhecida"));
-  const provasArray = Array.from(provasSet).sort((a, b) => {
+  const results = raceData.simecq_results;
+  const provasArray = Array.from(new Set(results.map(a => a.prova || 'Desconhecida'))).sort((a, b) => {
     const matchA = a.match(/\d+/);
     const matchB = b.match(/\d+/);
     if (matchA && matchB) return parseInt(matchA[0]) - parseInt(matchB[0]);
     return a.localeCompare(b);
   });
 
-  const totalPoints = raceData.simecq_results.reduce((acc, curr) => acc + curr.pontos, 0);
-  const partCount = raceData.simecq_results.length;
+  const totalPoints = results.reduce((acc, curr) => acc + curr.pontos, 0);
+  const partCount = results.length;
 
   // `simecq` flag is set by update_data.py (is_simecq)
-  const sRankThisRaceObj = raceData.club_rankings.find(c => c.simecq);
-  const sRankThisRace = sRankThisRaceObj ? sRankThisRaceObj.posicao : 'N/A';
-
-  const overallClubObj = data.overall_club_rankings.find(c => c.simecq);
-  const sGlobalRank = overallClubObj ? overallClubObj.posicao : 'N/A';
+  const clubThisRace = raceData.club_rankings.find(c => c.simecq);
+  const clubOverall = data.overall_club_rankings.find(c => c.simecq);
 
   // Club in the same GP last season (club_prev_season is attached by update_data.py)
   const clubPrev = raceData.club_prev_season;
@@ -50,17 +44,17 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
     ? `Mesmo GP em ${formatSeason(data.prev_season)} (${formatEventDate(clubPrev.event_date)})`
     : undefined;
 
-  const isFemaleEscalao = (esc) => /\bF\b|feminino/i.test(esc);
-  const femalePoints = raceData.simecq_results.filter(a => isFemaleEscalao(a.escalao)).reduce((s, a) => s + a.pontos, 0);
+  const femalePoints = results.filter(a => isFemaleEscalao(a.escalao)).reduce((s, a) => s + a.pontos, 0);
   const femalePct = totalPoints > 0 ? Math.round((femalePoints / totalPoints) * 100) : 0;
   const malePct = 100 - femalePct;
 
   const improvers = [];
   const newAthletes = [];
   if (previousRaceData) {
-    raceData.simecq_results.forEach(a => {
+    const raceIdx = data.races.findIndex(r => r.id === selectedRaceId);
+    results.forEach(a => {
       let lastResultPos = null;
-      for (let i = data.races.findIndex(r => r.id === selectedRaceId) - 1; i >= 0; i--) {
+      for (let i = raceIdx - 1; i >= 0; i--) {
         const pastResult = data.races[i].simecq_results.find(pa => athleteId(pa) === athleteId(a));
         if (pastResult) { lastResultPos = pastResult.posicao; break; }
       }
@@ -70,23 +64,20 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
   }
 
   const escalaoPoints = {};
-  raceData.simecq_results.forEach(a => {
-    escalaoPoints[a.escalao] = (escalaoPoints[a.escalao] || 0) + a.pontos;
-  });
+  results.forEach(a => { escalaoPoints[a.escalao] = (escalaoPoints[a.escalao] || 0) + a.pontos; });
   const barData = Object.keys(escalaoPoints)
     .map(k => ({ name: k, value: Math.round(escalaoPoints[k] * 10) / 10 }))
     .sort((a, b) => b.value - a.value);
 
   // Same GP, previous season (prev_season is attached by update_data.py)
   const prevSeasonLabel = data.prev_season ? formatSeason(data.prev_season) : null;
-  const vsPrev = raceData.simecq_results.filter(a => a.prev_season);
+  const vsPrev = results.filter(a => a.prev_season);
   const vsPrevBetter = vsPrev.filter(a => a.prev_season.delta_posicao > 0).length;
   const vsPrevWorse = vsPrev.filter(a => a.prev_season.delta_posicao < 0).length;
   const vsPrevSame = vsPrev.length - vsPrevBetter - vsPrevWorse;
   const vsPrevTimed = vsPrev.filter(a => a.prev_season.delta_tempo_s !== null && a.prev_season.delta_tempo_s !== undefined);
   const vsPrevFaster = vsPrevTimed.filter(a => a.prev_season.delta_tempo_s < 0).length;
   const showVsPrev = Boolean(prevSeasonLabel) && vsPrev.length > 0;
-  const kpiSpan = showVsPrev ? 'span 3' : 'span 4';
 
   const SPECIAL_TABS = ['global', 'improvers', 'new', 'vsPrev'];
   const availableTabs = new Set(['global', ...provasArray]);
@@ -97,26 +88,22 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
   const activeSubTab = availableTabs.has(subTab) ? subTab : 'global';
   const isProvaTab = !SPECIAL_TABS.includes(activeSubTab);
 
-  let displayAthletes = raceData.simecq_results;
-  if (isProvaTab) {
-    displayAthletes = raceData.simecq_results.filter(a => (a.prova || "Desconhecida") === activeSubTab);
-  }
+  const displayAthletes = isProvaTab
+    ? results.filter(a => (a.prova || 'Desconhecida') === activeSubTab)
+    : results;
 
   const groupedByEscalao = displayAthletes.reduce((groups, athlete) => {
-    if (!groups[athlete.escalao]) groups[athlete.escalao] = [];
-    groups[athlete.escalao].push(athlete);
+    (groups[athlete.escalao] ||= []).push(athlete);
     return groups;
   }, {});
 
   const sortedAthletes = [...displayAthletes].sort((a, b) => {
     let valA = a[sortField];
     let valB = b[sortField];
-
     if (sortField === 'tempo') {
       valA = parseRaceTime(valA);
       valB = parseRaceTime(valB);
     }
-
     if (valA < valB) return sortAsc ? -1 : 1;
     if (valA > valB) return sortAsc ? 1 : -1;
     return a.posicao - b.posicao;
@@ -127,43 +114,25 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
     setSortField(field);
   };
 
-  const sortArrow = (field) => {
-    if (sortField !== field) return ' ↕';
-    return sortAsc ? ' ↑' : ' ↓';
-  };
-
   const handleImproverSort = (field) => {
     setImproverSortAsc((cur) => (improverSortField === field ? !cur : field !== 'improvedBy'));
     setImproverSortField(field);
   };
 
   const sortedImprovers = [...improvers].sort((a, b) => {
-    if (improverSortField === 'improvedBy') {
-      return improverSortAsc ? a.improvedBy - b.improvedBy : b.improvedBy - a.improvedBy;
-    }
     if (improverSortField === 'escalao') {
       const cmp = improverSortAsc
         ? compareEscalao(a.athlete.escalao, b.athlete.escalao)
         : compareEscalao(b.athlete.escalao, a.athlete.escalao);
       return cmp !== 0 ? cmp : b.improvedBy - a.improvedBy;
     }
-    return 0;
+    return improverSortAsc ? a.improvedBy - b.improvedBy : b.improvedBy - a.improvedBy;
   });
-
-  const improverSortArrow = (field) => {
-    if (improverSortField !== field) return ' ↕';
-    return improverSortAsc ? ' ↑' : ' ↓';
-  };
 
   const handleVsPrevSort = (field) => {
     // default: best first (biggest position gain / biggest time drop)
     setVsPrevSortAsc((cur) => (vsPrevSortField === field ? !cur : field !== 'delta_posicao'));
     setVsPrevSortField(field);
-  };
-
-  const vsPrevSortArrow = (field) => {
-    if (vsPrevSortField !== field) return ' ↕';
-    return vsPrevSortAsc ? ' ↑' : ' ↓';
   };
 
   const sortedVsPrev = [...vsPrev].sort((a, b) => {
@@ -182,255 +151,247 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
     return vsPrevSortAsc ? cmp : -cmp;
   });
 
+  const sortProps = { sortField, sortAsc, onSort: handleSort };
+  const tabs = [
+    { id: 'global', label: 'Resumo' },
+    ...provasArray.map(p => ({ id: p, label: p })),
+    ...(improvers.length ? [{ id: 'improvers', label: 'Subidas' }] : []),
+    ...(newAthletes.length ? [{ id: 'new', label: 'Estreias' }] : []),
+    ...(showVsPrev ? [{ id: 'vsPrev', label: 'Vs época anterior', title: `Mesmo GP em ${prevSeasonLabel}` }] : []),
+  ];
+
   return (
     <>
-      <div className="flex-center">
-        <select className="modern-select" value={selectedRaceId} onChange={e => setSelectedRaceId(e.target.value)}>
-          {data.races.map(r => <option key={r.id} value={r.id}>{`${formatRaceLabel(r.id)} • ${formatEventDate(r.event_date)}`}</option>)}
-        </select>
-      </div>
-      <div className="event-meta">
-        <span className="event-title">{formatRaceLabel(raceData.id)}</span>
-        <span className="event-date">{formatEventDate(raceData.event_date)}</span>
-      </div>
+      <SeasonStrip races={data.races} selectedRaceId={selectedRaceId} onSelect={setSelectedRaceId} />
 
-      <div className="bento-grid">
-        <div className="bento-item" style={{ gridColumn: kpiSpan }}>
-          <div className="item-title"><Activity size={16} /> Pontuação Etapa</div>
-          <div className="kpi-value">{Math.round(totalPoints)}</div>
-          <div className="kpi-subtext">Pontos combinados</div>
-          {clubPrev && <KpiVsPrev delta={clubPrev.delta_pontos} unit="pts" prevText={`${Math.round(clubPrev.pontos)} pts`} title={clubPrevTitle} />}
+      <section className="race-hero" aria-labelledby="race-title">
+        <h2 id="race-title" className="race-title">{formatRaceLabel(raceData.id)}</h2>
+        <p className="race-date">{formatLongDate(raceData.event_date)}</p>
+
+        <div className="scoreline">
+          <div className="score">
+            <div className="score-value">{formatNumber(Math.round(totalPoints))}</div>
+            <div className="score-label">pontos</div>
+            {clubPrev && <KpiVsPrev delta={clubPrev.delta_pontos} unit="pts" prevText={`${Math.round(clubPrev.pontos)} pts`} title={clubPrevTitle} />}
+          </div>
+          <div className="score">
+            <div className="score-value">{partCount}</div>
+            <div className="score-label">{partCount === 1 ? 'atleta' : 'atletas'}</div>
+            {clubPrev && <KpiVsPrev delta={clubPrev.delta_atletas} prevText={`${clubPrev.atletas}`} title={clubPrevTitle} />}
+          </div>
+          <div className="score">
+            <div className="score-value">{clubThisRace ? ordinal(clubThisRace.posicao) : '—'}</div>
+            <div className="score-label">entre {raceData.club_rankings.length} clubes</div>
+            {clubPrev && <KpiVsPrev delta={clubPrev.delta_posicao} unit={Math.abs(clubPrev.delta_posicao) === 1 ? 'lugar' : 'lugares'} prevText={ordinal(clubPrev.posicao)} title={clubPrevTitle} />}
+            {clubOverall && <div className="score-note">{ordinal(clubOverall.posicao)} na geral</div>}
+          </div>
         </div>
-        <div className="bento-item" style={{ gridColumn: kpiSpan }}>
-          <div className="item-title"><Users size={16} /> Atletas</div>
-          <div className="kpi-value">{partCount}</div>
-          <div className="kpi-subtext">Total em competição</div>
-          {clubPrev && <KpiVsPrev delta={clubPrev.delta_atletas} prevText={`${clubPrev.atletas} atletas`} title={clubPrevTitle} />}
-        </div>
-        <div className="bento-item" style={{ gridColumn: kpiSpan }}>
-          <div className="item-title"><Trophy size={16} /> Rank Clube</div>
-          <div className="kpi-value">#{sRankThisRace}</div>
-          <div className="kpi-subtext">Geral: #{sGlobalRank}</div>
-          {clubPrev && <KpiVsPrev delta={clubPrev.delta_posicao} unit={Math.abs(clubPrev.delta_posicao) === 1 ? 'lugar' : 'lugares'} prevText={`#${clubPrev.posicao} de ${clubPrev.clubes}`} title={clubPrevTitle} />}
-        </div>
+
         {showVsPrev && (
-          <div className="bento-item" style={{ gridColumn: kpiSpan }}>
-            <div className="item-title"><History size={16} /> Vs época anterior</div>
-            <div className="vs-card-stats">
-              <div>
-                <span className="vs-card-value delta-up">{vsPrevBetter}</span>
-                <span className="vs-card-label">subiram</span>
-              </div>
-              <div>
-                <span className="vs-card-value delta-down">{vsPrevWorse}</span>
-                <span className="vs-card-label">desceram</span>
-              </div>
-              {vsPrevSame > 0 && (
-                <div>
-                  <span className="vs-card-value delta-eq">{vsPrevSame}</span>
-                  <span className="vs-card-label">{vsPrevSame === 1 ? 'igual' : 'iguais'}</span>
-                </div>
-              )}
-            </div>
-            <div className="kpi-subtext">
-              Posição no escalão · {vsPrev.length} atletas com resultado nos dois anos
-            </div>
-            {vsPrevTimed.length > 0 && (
-              <div className="vs-card-time">
-                Mais rápidos: <strong className="delta-up">{vsPrevFaster}</strong> de {vsPrevTimed.length}
-                <span className="kpi-subtext"> (com tempo comparável)</span>
-              </div>
-            )}
-          </div>
+          <p className="race-summary">
+            {vsPrev.length === 1 ? 'Um atleta correu' : `${vsPrev.length} atletas correram`} este GP nas duas épocas:{' '}
+            <strong className="delta-up">{vsPrevBetter}</strong> {vsPrevBetter === 1 ? 'subiu' : 'subiram'} no escalão,{' '}
+            <strong className="delta-down">{vsPrevWorse}</strong> {vsPrevWorse === 1 ? 'desceu' : 'desceram'}
+            {vsPrevSame > 0 && <>{' '}e <strong>{vsPrevSame}</strong> {vsPrevSame === 1 ? 'ficou igual' : 'ficaram iguais'}</>}.
+            {vsPrevTimed.length > 0 && <>{' '}Com tempo comparável, <strong>{vsPrevFaster}</strong> de {vsPrevTimed.length} foram mais rápidos.</>}
+          </p>
         )}
+      </section>
 
-        <div className="bento-item" style={{ gridColumn: 'span 12' }}>
-          <div className="item-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><TrendingUp size={16} /> Distribuição de Pontos</span>
-            <span style={{ fontWeight: 'normal', color: 'var(--muted)', fontSize: '0.9rem' }}>
-              (<span style={{ color: '#fb7185' }}>{femalePct}%</span> <span style={{ color: '#3b82f6' }}>{malePct}%</span>)
-            </span>
+      <section className="section" aria-labelledby="points-title">
+        <div className="section-head">
+          <h3 id="points-title" className="section-title">Pontos por escalão</h3>
+          <div className="legend">
+            <span className="legend-item"><span className="legend-swatch" style={{ background: 'var(--female)' }} />Femininos {femalePct}%</span>
+            <span className="legend-item"><span className="legend-swatch" style={{ background: 'var(--male)' }} />Masculinos {malePct}%</span>
           </div>
-          <div style={{ width: '100%', height: `${Math.max(340, barData.length * 32 + 60)}px`, marginTop: '1rem', minWidth: 0 }}>
+        </div>
+        <div className="panel">
+          <div className="chart-box" style={{ height: `${Math.max(300, barData.length * 30 + 50)}px` }}>
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-              <BarChart data={barData} layout="vertical" margin={{ top: 8, right: 18, bottom: 8, left: isMobile ? 4 : 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" horizontal={false} />
-                <XAxis type="number" stroke="var(--muted)" tick={{ fontSize: 10 }} />
-                <YAxis dataKey="name" type="category" width={yAxisWidth} stroke="var(--muted)" tick={{ fontSize: 10 }} tickFormatter={shortenEscalaoLabel} />
+              <BarChart data={barData} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 0 }}>
+                <CartesianGrid stroke="var(--chart-grid)" horizontal={false} />
+                <XAxis type="number" stroke="var(--rule)" tick={axisTick} allowDecimals={false} />
+                <YAxis dataKey="name" type="category" width={isMobile ? 78 : 88} stroke="var(--rule)" tick={axisTick} tickFormatter={shortenEscalaoLabel} />
                 <Tooltip
+                  cursor={{ fill: 'var(--panel-2)' }}
                   contentStyle={tooltipTheme}
                   itemStyle={tooltipItemStyle}
                   labelStyle={tooltipLabelStyle}
                   formatter={(value) => [value, 'Pontos']}
                   labelFormatter={shortenEscalaoLabel}
                 />
-                <Bar dataKey="value" barSize={20} radius={[0, 6, 6, 0]}>
-                  {barData.map((e, index) => {
-                    const name = e.name.toUpperCase();
-                    const isFemale = /\bF\b/.test(name) || name.includes('FEMININO');
-                    return (
-                      <Cell
-                        key={index}
-                        fill={isFemale ? '#fb7185' : '#3b82f6'}
-                        fillOpacity={0.8}
-                      />
-                    );
-                  })}
+                <Bar dataKey="value" barSize={18} radius={[0, 3, 3, 0]}>
+                  {barData.map((e) => (
+                    <Cell key={e.name} fill={isFemaleEscalao(e.name) ? 'var(--female)' : 'var(--male)'} />
+                  ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
+      </section>
 
-        <div className="bento-item" style={{ gridColumn: 'span 12' }}>
-          <div className="sub-tabs">
-            <button className={`sub-tab-btn ${activeSubTab === 'global' ? 'active' : ''}`} onClick={() => setSubTab('global')}>Resumo</button>
-            {provasArray.map(p => <button key={p} className={`sub-tab-btn ${activeSubTab === p ? 'active' : ''}`} onClick={() => setSubTab(p)}>{p}</button>)}
-            {improvers.length > 0 && <button className={`sub-tab-btn ${activeSubTab === 'improvers' ? 'active' : ''}`} onClick={() => setSubTab('improvers')}>Subidas</button>}
-            {newAthletes.length > 0 && <button className={`sub-tab-btn ${activeSubTab === 'new' ? 'active' : ''}`} onClick={() => setSubTab('new')}>Estreias</button>}
-            {showVsPrev && <button className={`sub-tab-btn ${activeSubTab === 'vsPrev' ? 'active' : ''}`} onClick={() => setSubTab('vsPrev')} title={`Mesmo GP em ${prevSeasonLabel}`}>Vs época anterior</button>}
-          </div>
-
-          {isProvaTab && (
-            <div className="view-toggle-row">
-              <div className="view-toggle">
-                <button
-                  className={`view-toggle-btn ${classificationView === 'general' ? 'active' : ''}`}
-                  onClick={() => setClassificationView('general')}
-                >
-                  Geral
-                </button>
-                <button
-                  className={`view-toggle-btn ${classificationView === 'byEscalao' ? 'active' : ''}`}
-                  onClick={() => setClassificationView('byEscalao')}
-                >
-                  Por Escalão
-                </button>
-              </div>
-            </div>
-          )}
-
-          <TableScroll className={isProvaTab ? 'table-wrapper-separated' : ''}>
-            {activeSubTab === 'vsPrev' ? (
-              <table>
-                <thead>
-                  <tr>
-                    <th>Atleta</th>
-                    <th className="sortable-header" onClick={() => handleVsPrevSort('escalao')}>Escalão{vsPrevSortArrow('escalao')}</th>
-                    <th title={`${prevSeasonLabel} → ${formatSeason(data.season)}`}>Pos anterior → atual</th>
-                    <th className="sortable-header" onClick={() => handleVsPrevSort('delta_posicao')}>Δ Pos{vsPrevSortArrow('delta_posicao')}</th>
-                    <th>Tempo</th>
-                    <th className="sortable-header" onClick={() => handleVsPrevSort('delta_tempo_s')}>Δ Tempo{vsPrevSortArrow('delta_tempo_s')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {sortedVsPrev.map((a) => (
-                    <tr key={athleteId(a)}>
-                      <td>{formatAthleteWithDorsal(a)}</td>
-                      <td>
-                        {shortenEscalaoLabel(a.escalao)}
-                        {a.prev_season.mudou_escalao && <span className="delta-note"> (era {shortenEscalaoLabel(a.prev_season.escalao)})</span>}
-                      </td>
-                      <td>{a.prev_season.posicao}º → {a.posicao}º</td>
-                      <td><DeltaPos prev={a.prev_season} /></td>
-                      <td>{a.tempo || '-'}</td>
-                      <td><DeltaTime prev={a.prev_season} /></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : activeSubTab === 'improvers' ? (
-              <table>
-                <thead>
-                  <tr>
-                    <th style={colName}>Atleta</th>
-                    <th
-                      className="sortable-header"
-                      style={colEsc}
-                      onClick={() => handleImproverSort('escalao')}
-                    >
-                      Escalão{improverSortArrow('escalao')}
-                    </th>
-                    <th
-                      className="sortable-header"
-                      style={colPts}
-                      onClick={() => handleImproverSort('improvedBy')}
-                    >
-                      Evolução{improverSortArrow('improvedBy')}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {sortedImprovers.map((imp, i) => (
-                    <tr key={i}>
-                      <td>{formatAthleteWithDorsal(imp.athlete)}</td>
-                      <td>{shortenEscalaoLabel(imp.athlete.escalao)}</td>
-                      <td className="text-success">↑ {imp.improvedBy}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : activeSubTab === 'new' ? (
-              <table>
-                <thead><tr><th style={colName}>Atleta</th><th style={colEsc}>Escalão</th><th style={colPts}>Status</th></tr></thead>
-                <tbody>{newAthletes.map((na, i) => <tr key={i}><td>{formatAthleteWithDorsal(na)}</td><td>{shortenEscalaoLabel(na.escalao)}</td><td className="text-secondary">Estreia</td></tr>)}</tbody> 
-              </table>
-            ) : activeSubTab !== 'global' && classificationView === 'byEscalao' ? (
-              <div className="classification-stack">
-                {Object.keys(groupedByEscalao).sort(compareEscalao).map((escalao) => (
-                  <div key={escalao} className="escalao-section">
-                    <div className="escalao-heading">{escalao}</div>
-                    <TableScroll className="table-wrapper-nested">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th style={colPos}>Pos</th>
-                            <th style={colName}>Atleta</th>
-                            <th style={colTime}>Tempo</th>
-                            <th style={colPts}>Pts</th>
-                            {showVsPrev && <th style={colPts}>Δ Pos</th>}
-                            {showVsPrev && <th style={colTime}>Δ Tempo</th>}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {[...groupedByEscalao[escalao]]
-                            .sort((a, b) => a.posicao - b.posicao)
-                            .map((athlete, index) => (
-                              <tr key={`${athlete.dorsal}-${index}`}>
-                                <td>{renderMedal(athlete.posicao)}</td>
-                                <td>{formatAthleteWithDorsal(athlete)}</td>
-                                <td>{athlete.tempo || '-'}</td>
-                                <td>{athlete.pontos}</td>
-                                {showVsPrev && <td><DeltaPos prev={athlete.prev_season} /></td>}
-                                {showVsPrev && <td><DeltaTime prev={athlete.prev_season} /></td>}
-                              </tr>
-                            ))}
-                        </tbody>
-                      </table>
-                    </TableScroll>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <>
-                <table>
-                  <thead>
-                    <tr>
-                      <th style={colPos}>Pos</th><th style={colName}>Atleta</th><th style={colEsc}>Escalão</th>
-                      {activeSubTab !== 'global' && <th className="sortable-header" style={colTime} onClick={() => handleSort('tempo')}>Tempo{sortArrow('tempo')}</th>}
-                      <th className="sortable-header" style={colPts} onClick={() => handleSort('pontos')}>Pts{sortArrow('pontos')}</th>
-                      {showVsPrev && !isProvaTab && <th style={colPts} title={`Posição vs mesmo GP em ${prevSeasonLabel}`}>Vs época anterior</th>}
-                      {showVsPrev && isProvaTab && <th style={{ ...colPts, whiteSpace: 'nowrap' }} title={`Posição vs mesmo GP em ${prevSeasonLabel}`}>Δ Pos</th>}
-                      {showVsPrev && isProvaTab && <th style={{ ...colTime, whiteSpace: 'nowrap' }} title={`Tempo vs mesmo GP em ${prevSeasonLabel}`}>Δ Tempo</th>}
-                    </tr>
-                  </thead>
-                  <tbody>{sortedAthletes.map((a, i) => <tr key={i}><td>{renderMedal(a.posicao)}</td><td>{formatAthleteWithDorsal(a)}</td><td>{shortenEscalaoLabel(a.escalao)}</td>{activeSubTab !== 'global' && <td>{a.tempo || '-'}</td>}<td>{a.pontos}</td>{showVsPrev && <td><DeltaPos prev={a.prev_season} /></td>}{showVsPrev && isProvaTab && <td><DeltaTime prev={a.prev_season} /></td>}</tr>)}</tbody>
-                </table>
-              </>
-            )}
-          </TableScroll>
+      <section className="section" aria-labelledby="athletes-title">
+        <div className="section-head">
+          <h3 id="athletes-title" className="section-title">Atletas da SIMECQ</h3>
         </div>
-      </div>
+        <div className="subnav" role="tablist" aria-label="Tabelas">
+          {tabs.map(t => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={activeSubTab === t.id}
+              className={`subnav-btn${activeSubTab === t.id ? ' active' : ''}`}
+              onClick={() => setSubTab(t.id)}
+              title={t.title}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {isProvaTab && (
+          <div className="toolbar">
+            <div className="segmented" role="group" aria-label="Organização da tabela">
+              <button type="button" className={`segmented-btn${classificationView === 'general' ? ' active' : ''}`} aria-pressed={classificationView === 'general'} onClick={() => setClassificationView('general')}>Geral</button>
+              <button type="button" className={`segmented-btn${classificationView === 'byEscalao' ? ' active' : ''}`} aria-pressed={classificationView === 'byEscalao'} onClick={() => setClassificationView('byEscalao')}>Por escalão</button>
+            </div>
+          </div>
+        )}
+
+        {activeSubTab === 'vsPrev' ? (
+          <TableScroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>Atleta</th>
+                  <SortTh label="Escalão" field="escalao" sortField={vsPrevSortField} sortAsc={vsPrevSortAsc} onSort={handleVsPrevSort} />
+                  <th title={`${prevSeasonLabel} → ${formatSeason(data.season)}`}>Lugar antes → agora</th>
+                  <SortTh label="Δ lugar" field="delta_posicao" sortField={vsPrevSortField} sortAsc={vsPrevSortAsc} onSort={handleVsPrevSort} />
+                  <th>Tempo</th>
+                  <SortTh label="Δ tempo" field="delta_tempo_s" sortField={vsPrevSortField} sortAsc={vsPrevSortAsc} onSort={handleVsPrevSort} />
+                </tr>
+              </thead>
+              <tbody>
+                {sortedVsPrev.map((a) => (
+                  <tr key={athleteId(a)}>
+                    <td className="cell-athlete"><AthleteName athlete={a} /></td>
+                    <td>
+                      {shortenEscalaoLabel(a.escalao)}
+                      {a.prev_season.mudou_escalao && <span className="delta-note"> (era {shortenEscalaoLabel(a.prev_season.escalao)})</span>}
+                    </td>
+                    <td>{ordinal(a.prev_season.posicao)} → {ordinal(a.posicao)}</td>
+                    <td><DeltaPos prev={a.prev_season} /></td>
+                    <td>{a.tempo || '—'}</td>
+                    <td><DeltaTime prev={a.prev_season} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+        ) : activeSubTab === 'improvers' ? (
+          <TableScroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>Atleta</th>
+                  <SortTh label="Escalão" field="escalao" sortField={improverSortField} sortAsc={improverSortAsc} onSort={handleImproverSort} />
+                  <SortTh label="Lugares ganhos" field="improvedBy" sortField={improverSortField} sortAsc={improverSortAsc} onSort={handleImproverSort} title="Face à última etapa em que correu" />
+                </tr>
+              </thead>
+              <tbody>
+                {sortedImprovers.map((imp) => (
+                  <tr key={athleteId(imp.athlete)}>
+                    <td className="cell-athlete"><AthleteName athlete={imp.athlete} /></td>
+                    <td>{shortenEscalaoLabel(imp.athlete.escalao)}</td>
+                    <td><span className="delta delta-up">▲ {imp.improvedBy}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+        ) : activeSubTab === 'new' ? (
+          <TableScroll>
+            <table>
+              <thead><tr><th>Atleta</th><th>Escalão</th><th>Lugar</th></tr></thead>
+              <tbody>
+                {newAthletes.map((na) => (
+                  <tr key={athleteId(na)}>
+                    <td className="cell-athlete"><AthleteName athlete={na} /></td>
+                    <td>{shortenEscalaoLabel(na.escalao)}</td>
+                    <td><Position value={na.posicao} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+        ) : isProvaTab && classificationView === 'byEscalao' ? (
+          <div>
+            {Object.keys(groupedByEscalao).sort(compareEscalao).map((escalao) => (
+              <div key={escalao} className="escalao-group">
+                <h4 className="escalao-heading">{escalao}</h4>
+                <TableScroll>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Lugar</th>
+                        <th>Atleta</th>
+                        <th>Tempo</th>
+                        <th className="num">Pts</th>
+                        {showVsPrev && <th>Δ lugar</th>}
+                        {showVsPrev && <th>Δ tempo</th>}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...groupedByEscalao[escalao]].sort((a, b) => a.posicao - b.posicao).map((athlete) => (
+                        <tr key={athleteId(athlete)}>
+                          <td><Position value={athlete.posicao} /></td>
+                          <td className="cell-athlete"><AthleteName athlete={athlete} /></td>
+                          <td>{athlete.tempo || '—'}</td>
+                          <td className="num">{athlete.pontos}</td>
+                          {showVsPrev && <td><DeltaPos prev={athlete.prev_season} /></td>}
+                          {showVsPrev && <td><DeltaTime prev={athlete.prev_season} /></td>}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </TableScroll>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <TableScroll>
+            <table>
+              <thead>
+                <tr>
+                  <th>Lugar</th>
+                  <th>Atleta</th>
+                  <th>Escalão</th>
+                  {isProvaTab && <SortTh label="Tempo" field="tempo" {...sortProps} />}
+                  <SortTh label="Pts" field="pontos" className="num" {...sortProps} />
+                  {showVsPrev && <th title={`Lugar no escalão vs mesmo GP em ${prevSeasonLabel}`}>Δ lugar</th>}
+                  {showVsPrev && isProvaTab && <th title={`Tempo vs mesmo GP em ${prevSeasonLabel}`}>Δ tempo</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {sortedAthletes.map((a) => (
+                  <tr key={`${athleteId(a)}-${a.escalao}`}>
+                    <td><Position value={a.posicao} /></td>
+                    <td className="cell-athlete"><AthleteName athlete={a} /></td>
+                    <td>{shortenEscalaoLabel(a.escalao)}</td>
+                    {isProvaTab && <td>{a.tempo || '—'}</td>}
+                    <td className="num">{a.pontos}</td>
+                    {showVsPrev && <td><DeltaPos prev={a.prev_season} /></td>}
+                    {showVsPrev && isProvaTab && <td><DeltaTime prev={a.prev_season} /></td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableScroll>
+        )}
+      </section>
     </>
   );
 }

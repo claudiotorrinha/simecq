@@ -106,3 +106,28 @@ export const formatUpdatedAt = (iso) => {
   const parts = Object.fromEntries(UPDATED_AT_FORMAT.formatToParts(date).map((p) => [p.type, p.value]));
   return `${Number(parts.day)} ${MONTHS_PT[Number(parts.month) - 1]} ${parts.year}, ${parts.hour}:${parts.minute}`;
 };
+
+// 6 -> '6.º' (PT-PT ordinal)
+export const ordinal = (n) => (n === null || n === undefined || n === '' ? '—' : `${n}.º`);
+
+// 1234.5 -> '1 234,5'
+const NUMBER_FORMAT = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 1 });
+export const formatNumber = (n) => (n === null || n === undefined ? '—' : NUMBER_FORMAT.format(n));
+
+// '01/12/2026' -> 'Domingo, 1 de dezembro de 2026'
+const LONG_DATE_FORMAT = new Intl.DateTimeFormat('pt-PT', {
+  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+export const formatLongDate = (value) => {
+  const [day, month, year] = (value || '').split('/').map(Number);
+  if (!day || !month || !year) return formatEventDate(value);
+  const text = LONG_DATE_FORMAT.format(new Date(Date.UTC(year, month - 1, day)));
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
+// '01/12/2026' -> '1 dez'
+export const formatShortDate = (value) => {
+  const [day, month] = (value || '').split('/');
+  const monthLabel = MONTHS_PT[Number(month) - 1];
+  return day && monthLabel ? `${Number(day)} ${monthLabel}` : '';
+};
