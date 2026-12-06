@@ -198,7 +198,7 @@
         },
         {
           "escalao": "M 45",
-          "posicao": 53,
+          "posicao": 54,
           "dorsal": "1048",
           "nome": "Yuri Natividade",
           "athlete_key": "yuri natividade",
@@ -213,7 +213,7 @@
             "posicao": 40,
             "tempo": "00:06:26:260s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-            "delta_posicao": -13,
+            "delta_posicao": -14,
             "delta_tempo_s": 12.84,
             "mudou_escalao": false,
             "mesmo_percurso": true
@@ -221,7 +221,7 @@
         },
         {
           "escalao": "M 45",
-          "posicao": 69,
+          "posicao": 70,
           "dorsal": "1022",
           "nome": "Nuno Sobral",
           "athlete_key": "nuno sobral",
@@ -233,7 +233,7 @@
         },
         {
           "escalao": "M 45",
-          "posicao": 72,
+          "posicao": 73,
           "dorsal": "1018",
           "nome": "Moisés Rodrigues",
           "athlete_key": "moises rodrigues",
@@ -245,7 +245,7 @@
         },
         {
           "escalao": "M 45",
-          "posicao": 76,
+          "posicao": 77,
           "dorsal": "1034",
           "nome": "Ricardo Nobre",
           "athlete_key": "ricardo nobre",
@@ -260,7 +260,7 @@
             "posicao": 34,
             "tempo": "00:06:18:550s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
-            "delta_posicao": -42,
+            "delta_posicao": -43,
             "delta_tempo_s": 78.51,
             "mudou_escalao": false,
             "mesmo_percurso": true
@@ -799,7 +799,7 @@
         {
           "posicao": 14,
           "clube": "Grupo Desportivo de BARCARENA",
-          "pontos": 69.0
+          "pontos": 70.0
         },
         {
           "posicao": 15,
@@ -879,7 +879,7 @@
         {
           "posicao": 30,
           "clube": "CCD 477 - Oeiras",
-          "pontos": 11.0
+          "pontos": 12.0
         },
         {
           "posicao": 31,
@@ -995,7 +995,7 @@
     {
       "posicao": 14,
       "clube": "Grupo Desportivo de BARCARENA",
-      "pontos": 69.0
+      "pontos": 70.0
     },
     {
       "posicao": 15,
@@ -1075,7 +1075,7 @@
     {
       "posicao": 30,
       "clube": "CCD 477 - Oeiras",
-      "pontos": 11.0
+      "pontos": 12.0
     },
     {
       "posicao": 31,
@@ -1859,7 +1859,7 @@
         "gps_comparaveis": 1,
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
-        "media_delta_posicao": -42.0,
+        "media_delta_posicao": -43.0,
         "media_delta_tempo_s": 78.51,
         "participacoes": 6,
         "escalao": "M 45",
@@ -1903,7 +1903,7 @@
         "gps_comparaveis": 1,
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
-        "media_delta_posicao": -13.0,
+        "media_delta_posicao": -14.0,
         "media_delta_tempo_s": 12.84,
         "participacoes": 9,
         "escalao": "M 45",
@@ -1914,5 +1914,5 @@
     }
   ],
   "prev_season": "2025-26",
-  "updated_at": "2026-12-03T21:50:53Z"
+  "updated_at": "2026-12-06T19:53:36Z"
 }
