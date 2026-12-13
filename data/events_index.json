@@ -11,6 +11,12 @@
     "season": "2025-26",
     "gp_key": "cruz-quebrada"
   },
+  "gp-cruz-quebrada-1": {
+    "event_id": 1149,
+    "date": "13/12/2026",
+    "season": "2026-27",
+    "gp_key": "cruz-quebrada"
+  },
   "gp-estadio-nacional": {
     "event_id": 1147,
     "date": "10/06/2026",

@@ -20,6 +20,7 @@ Config:
     data/athlete_aliases.json          -> {"Name as written one year": "Canonical name"}
 """
 import argparse
+import base64
 import json
 import os
 import re
@@ -65,8 +66,21 @@ def log(msg):
     print(msg, flush=True)
 
 
+# Optional saved copies of pages, for when the site blocks automated requests:
+# {url: {"text": "..."} | {"b64": "..."}}, loaded with --cache. A URL missing
+# from it falls back to the network.
+CACHE = {}
+
+
+def load_cache(path):
+    CACHE.update(read_json(path, {}))
+    log(f"Using {len(CACHE)} saved pages from {path}")
+
+
 def fetch(url, retries=3):
     """GET a URL and return the body as text ('' on failure)."""
+    if "text" in CACHE.get(url, {}):
+        return CACHE[url]["text"]
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -78,6 +92,10 @@ def fetch(url, retries=3):
 
 
 def download(url, path, retries=3):
+    if "b64" in CACHE.get(url, {}):
+        with open(path, "wb") as f:
+            f.write(base64.b64decode(CACHE[url]["b64"]))
+        return True
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -696,7 +714,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--season", help="season to (re)build from scratch, e.g. 2025-26")
     ap.add_argument("--all", action="store_true", help="rebuild current and previous season from scratch")
+    ap.add_argument("--cache", help="JSON file with saved pages ({url: {text|b64}}), used before the network")
     args = ap.parse_args()
+    if args.cache:
+        load_cache(args.cache)
 
     log("Discovering events...")
     index = discover_events(read_json(EVENTS_INDEX_PATH, {}))

@@ -305,3 +305,15 @@ def test_club_prev_season_missing_data():
         a["pontos"] = 2.0
     got = ud.add_club_prev_season(cur, prev)["races"][0]["club_prev_season"]
     assert (got["posicao"], got["pontos"], got["delta_posicao"], got["delta_atletas"]) == (None, 6.0, None, 37)
+
+
+def test_cache_serves_pages_and_files(tmp_path, monkeypatch):
+    import base64
+    monkeypatch.setattr(ud, "CACHE", {
+        "https://x/page": {"text": "<html>ok</html>"},
+        "https://x/file.xlsx": {"b64": base64.b64encode(b"PK\x03\x04").decode()},
+    })
+    assert ud.fetch("https://x/page", retries=0) == "<html>ok</html>"
+    out = tmp_path / "f.xlsx"
+    assert ud.download("https://x/file.xlsx", str(out), retries=0)
+    assert out.read_bytes() == b"PK\x03\x04"
