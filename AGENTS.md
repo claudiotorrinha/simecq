@@ -48,19 +48,18 @@ The default run is incremental. Races older than 21 days (`REFRESH_WINDOW_DAYS`)
 
 ## Automation
 
-`.github/workflows/update.yml` triggers on:
-- cron `0 12,15,18 * * 0`: Sundays at 12h, 15h and 18h UTC (Lisbon time in winter, +1h in summer);
-- `workflow_dispatch`: a manual button in the Actions tab;
-- a push to `main`.
+**Updates are manual.** Since December 2026 `trofeu.oeiras.pt` sits behind a DiamWall browser check that blocks the scraper (urllib and CI get a redirect loop or HTTP 513). A normal browser session gets through, so after each GP:
+1. In the user's Chrome, open the site and collect the pages the run needs (`/classificacoes`, `/classificacoes-edicao`, each new or <21-day-old event page and its `/prova/{n}` pages, the event Excel files and the edition Excel) into one JSON `{url: {"text": html} | {"b64": bytes}}`, saved as e.g. `Downloads/trofeu-cache.json`.
+2. Run `.venv/Scripts/python update_data.py --cache <file>`. Any URL missing from the file falls back to the network.
+3. Commit the data and push to `develop` and `main`.
 
-Each run does pytest → scraper → commit `data:` (only if something changed) → `npm run lint` + `npm run build` → deploy to Pages.
+`.github/workflows/update.yml` has no schedule. It runs on a push to `main` (data commits included) and on `workflow_dispatch`. Each run does pytest → scraper → commit `data:` (only if something changed) → `npm run lint` + `npm run build` → deploy to Pages. On a push a scraper failure does not block the deploy, so the committed data is published.
 
-**Validation:** before writing anything, `update_data.py` runs `validate_season()` on every season it built. If a season has discovered events but no races, a race has no results or no club ranking, more than 50% (`MAX_MISSING_TIMES`) of a race's athletes have no time, SIMECQ had results before and now has none, or `best_athletes` is empty, the script writes nothing and exits 1. The workflow then fails, GitHub emails the owner, and the site stays as it was. Fix the scraper; don't loosen the checks to get past a real layout change.
+**Validation:** before writing anything, `update_data.py` runs `validate_season()` on every season it built. If a season has discovered events but no races, a race has no results or no club ranking, more than 50% (`MAX_MISSING_TIMES`) of a race's athletes have no time, SIMECQ had results before and now has none, or `best_athletes` is empty, the script writes nothing and exits 1. Locally nothing is written; in a manual workflow run the run fails and the site stays as it was. Fix the scraper; don't loosen the checks to get past a real layout change.
 
 **Dependencies:** versions are pinned (`requirements.txt`, `package-lock.json`). Dependabot (`.github/dependabot.yml`) opens monthly grouped PRs against `develop` for pip, npm and GitHub Actions. `.gitattributes` forces LF line endings, so the generated JSON diffs the same on Windows and in CI.
 
-- Schedules only run on the **default branch (`main`)**. The bot's commits land on `main`, so `develop` needs to merge `main` before new work.
-- On a public repository, GitHub turns off scheduled workflows after 60 days without commits. This can happen in the summer, and the fix is to re-enable the workflow in the Actions tab.
+- If the workflow finds new data it commits it to `main`, so `develop` needs to merge `main` before new work.
 
 ## Data source (trofeu.oeiras.pt): verified URL patterns
 

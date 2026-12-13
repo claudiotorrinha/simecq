@@ -1,20 +1,16 @@
-# Updates the dashboard data from trofeu.oeiras.pt and publishes it to GitHub Pages.
+# Publishes the dashboard to GitHub Pages on every push to main.
 #
-# Runs on Sundays (race day) at 12:00, 15:00 and 18:00 UTC. That is Lisbon time in
-# winter; in summer time it runs one hour later, which is still after the races.
-# A run that finds no new data changes nothing and skips the commit (deploy still
-# runs, so code merged to main is always published).
+# trofeu.oeiras.pt blocks automated requests (DiamWall browser check), so data
+# is updated by hand: save the pages from a browser, run
+# `update_data.py --cache <file>` locally and push the data. The scraper step
+# still runs here; on a push its failure does not block the deploy.
 name: Atualizar dados e publicar
 
 on:
-  schedule:
-    - cron: "0 12,15,18 * * 0"
   workflow_dispatch:
   push:
     branches: [main]
     paths-ignore:
-      - "data/**"
-      - "src/data/**"
       - "**.md"
 
 permissions:
@@ -45,8 +41,8 @@ jobs:
 
       # Fails (exit 1, nothing written) if the scraped data looks broken; see validate_season().
       # On a push the committed data is published even if scraping fails (the
-      # site may block CI; data can be rebuilt locally with --cache). Scheduled
-      # and manual runs still fail, so GitHub emails the owner.
+      # site blocks CI; data is rebuilt locally with --cache). Manual (dispatch)
+      # runs still fail, so a broken scraper is visible.
       - name: Atualizar dados
         run: python update_data.py
         continue-on-error: ${{ github.event_name == 'push' }}
