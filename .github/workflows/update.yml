@@ -44,8 +44,12 @@ jobs:
         run: pytest -q
 
       # Fails (exit 1, nothing written) if the scraped data looks broken; see validate_season().
+      # On a push the committed data is published even if scraping fails (the
+      # site may block CI; data can be rebuilt locally with --cache). Scheduled
+      # and manual runs still fail, so GitHub emails the owner.
       - name: Atualizar dados
         run: python update_data.py
+        continue-on-error: ${{ github.event_name == 'push' }}
 
       - name: Commit dos dados (se mudaram)
         run: |
