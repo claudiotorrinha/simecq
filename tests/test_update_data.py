@@ -317,3 +317,21 @@ def test_cache_serves_pages_and_files(tmp_path, monkeypatch):
     out = tmp_path / "f.xlsx"
     assert ud.download("https://x/file.xlsx", str(out), retries=0)
     assert out.read_bytes() == b"PK\x03\x04"
+
+
+def test_course_change_hides_times_keeps_positions(comparison, monkeypatch):
+    _, season_json = comparison
+    monkeypatch.setattr(ud, "COURSE_CHANGES", {("2026-27", "x")})
+    prev_archive = {"season": "2025-26", "races": [{"race_id": "gp-x", "gp_key": "x", "event_date": "01/12/2025",
+                    "results": [_arch("Ana", "M 40", 20, "00:05:10:0s", "Prova 2")]}]}
+    cur_archive = {"races": [{"race_id": "gp-x-1", "results": [
+        _arch("Ana", "M 40", 10, "00:05:00:0s", "Prova 2")]}]}
+    ud.add_prev_season(season_json, prev_archive, cur_archive)
+    race = season_json["races"][0]
+    ana = next(a for a in race["simecq_results"] if a["nome"] == "Ana")["prev_season"]
+    assert race["percurso_alterado"] is True
+    assert ana["mesmo_percurso"] is False and ana["percurso_alterado"] is True
+    assert ana["delta_tempo_s"] is None
+    assert ana["delta_posicao"] == 10
+    summary = next(b for b in season_json["best_athletes"] if b["athlete_key"] == "ana")["prev_season_summary"]
+    assert summary["media_delta_tempo_s"] is None and summary["melhorou_posicao"] == 1

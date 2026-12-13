@@ -984,9 +984,10 @@
             "tempo": "00:19:57:540s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -6,
-            "delta_tempo_s": 76.03,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1007,9 +1008,10 @@
             "tempo": "00:23:13:960s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -6,
-            "delta_tempo_s": 55.67,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1030,9 +1032,10 @@
             "tempo": "00:15:15:110s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 0,
-            "delta_tempo_s": 285.4,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1053,9 +1056,10 @@
             "tempo": "00:32:47:610s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 6,
-            "delta_tempo_s": -446.38,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1112,9 +1116,10 @@
             "tempo": "00:31:47:810s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 3,
-            "delta_tempo_s": -315.73,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1135,9 +1140,10 @@
             "tempo": "00:33:01:620s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 9,
-            "delta_tempo_s": -328.2,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1170,9 +1176,10 @@
             "tempo": "00:29:18:460s",
             "clube": "Miles & Vibes",
             "delta_posicao": -21,
-            "delta_tempo_s": 169.02,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1205,9 +1212,10 @@
             "tempo": "00:16:56:290s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 3,
-            "delta_tempo_s": 57.55,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1228,9 +1236,10 @@
             "tempo": "00:21:01:680s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 14,
-            "delta_tempo_s": -38.92,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1251,9 +1260,10 @@
             "tempo": "00:18:40:930s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 1,
-            "delta_tempo_s": 107.86,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1274,9 +1284,10 @@
             "tempo": "00:24:04:20s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 11,
-            "delta_tempo_s": -35.14,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1309,9 +1320,10 @@
             "tempo": "00:52:00:800s",
             "clube": "Miles & Vibes",
             "delta_posicao": 29,
-            "delta_tempo_s": -1273.42,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1332,9 +1344,10 @@
             "tempo": "00:38:35:990s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 15,
-            "delta_tempo_s": -452.97,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1391,9 +1404,10 @@
             "tempo": "00:30:41:280s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 11,
-            "delta_tempo_s": -440.56,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1414,9 +1428,10 @@
             "tempo": "00:35:05:590s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 14,
-            "delta_tempo_s": -515.95,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1437,9 +1452,10 @@
             "tempo": "00:27:03:350s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -35,
-            "delta_tempo_s": 15.44,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1460,9 +1476,10 @@
             "tempo": "00:19:08:400s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -1,
-            "delta_tempo_s": 156.47,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1507,9 +1524,10 @@
             "tempo": "00:40:27:410s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 34,
-            "delta_tempo_s": -692.1,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1530,9 +1548,10 @@
             "tempo": "00:35:51:670s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -2,
-            "delta_tempo_s": -353.83,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1565,9 +1584,10 @@
             "tempo": "00:38:48:510s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 1,
-            "delta_tempo_s": -358.88,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1588,9 +1608,10 @@
             "tempo": "00:33:43:130s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 3,
-            "delta_tempo_s": -402.18,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1611,9 +1632,10 @@
             "tempo": "00:34:43:160s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 3,
-            "delta_tempo_s": -378.38,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1658,9 +1680,10 @@
             "tempo": "00:17:54:550s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 3,
-            "delta_tempo_s": 52.24,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1681,9 +1704,10 @@
             "tempo": "00:21:32:580s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 1,
-            "delta_tempo_s": 108.64,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1740,9 +1764,10 @@
             "tempo": "00:36:41:610s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -14,
-            "delta_tempo_s": -367.76,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1763,9 +1788,10 @@
             "tempo": "00:39:12:230s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -28,
-            "delta_tempo_s": -275.63,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1786,9 +1812,10 @@
             "tempo": "00:38:51:260s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -32,
-            "delta_tempo_s": -254.33,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1809,9 +1836,10 @@
             "tempo": "00:20:09:110s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -2,
-            "delta_tempo_s": 60.27,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1832,9 +1860,10 @@
             "tempo": "00:21:02:280s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -4,
-            "delta_tempo_s": 123.92,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1855,9 +1884,10 @@
             "tempo": "00:25:19:520s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 3,
-            "delta_tempo_s": 71.09,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1890,9 +1920,10 @@
             "tempo": "00:24:49:370s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -2,
-            "delta_tempo_s": 116.07,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1913,9 +1944,10 @@
             "tempo": "00:23:03:480s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -8,
-            "delta_tempo_s": 231.14,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1936,9 +1968,10 @@
             "tempo": "00:18:18:350s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -4,
-            "delta_tempo_s": 137.79,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1959,9 +1992,10 @@
             "tempo": "00:19:56:210s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -7,
-            "delta_tempo_s": 288.86,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -1982,9 +2016,10 @@
             "tempo": "00:24:03:950s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 20,
-            "delta_tempo_s": 6.85,
+            "delta_tempo_s": null,
             "mudou_escalao": true,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -2005,9 +2040,10 @@
             "tempo": "00:25:08:710s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 4,
-            "delta_tempo_s": 33.99,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -2040,9 +2076,10 @@
             "tempo": "00:20:35:580s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 0,
-            "delta_tempo_s": 138.47,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -2063,9 +2100,10 @@
             "tempo": "00:20:50:900s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 1,
-            "delta_tempo_s": 194.5,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -2098,9 +2136,10 @@
             "tempo": "00:25:45:60s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 2,
-            "delta_tempo_s": 106.38,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -2121,9 +2160,10 @@
             "tempo": "00:23:02:10s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 0,
-            "delta_tempo_s": 127.71,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -2144,9 +2184,10 @@
             "tempo": "00:26:25:40s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -1,
-            "delta_tempo_s": 105.42,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -2167,9 +2208,10 @@
             "tempo": "00:28:54:350s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": 3,
-            "delta_tempo_s": 223.78,
+            "delta_tempo_s": null,
             "mudou_escalao": true,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         },
         {
@@ -2190,9 +2232,10 @@
             "tempo": "00:28:19:710s",
             "clube": "Sociedade de Instrução Musical e Escolar Cruz Quebradense (SIMECQ)",
             "delta_posicao": -1,
-            "delta_tempo_s": 98.49,
+            "delta_tempo_s": null,
             "mudou_escalao": false,
-            "mesmo_percurso": true
+            "mesmo_percurso": false,
+            "percurso_alterado": true
           }
         }
       ],
@@ -2389,6 +2432,7 @@
           "pontos": 2.0
         }
       ],
+      "percurso_alterado": true,
       "club_prev_season": {
         "race_id": "gp-cruz-quebrada",
         "event_date": "14/12/2025",
@@ -2635,7 +2679,7 @@
         "melhorou_posicao": 2,
         "piorou_posicao": 0,
         "media_delta_posicao": 3.0,
-        "media_delta_tempo_s": 18.11,
+        "media_delta_tempo_s": -16.02,
         "participacoes": 9,
         "escalao": "F 50",
         "posicao_escalao": 7,
@@ -2657,7 +2701,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -0.5,
-        "media_delta_tempo_s": 67.485,
+        "media_delta_tempo_s": 7.26,
         "participacoes": 9,
         "escalao": "F 65",
         "posicao_escalao": 3,
@@ -2690,7 +2734,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 6.0,
-        "media_delta_tempo_s": -446.38,
+        "media_delta_tempo_s": null,
         "participacoes": 1,
         "escalao": "Sub 23 - Masculinos",
         "posicao_escalao": 32,
@@ -2734,7 +2778,7 @@
         "melhorou_posicao": 2,
         "piorou_posicao": 0,
         "media_delta_posicao": 24.5,
-        "media_delta_tempo_s": -27.99,
+        "media_delta_tempo_s": -62.83,
         "participacoes": 11,
         "escalao": "F 55",
         "posicao_escalao": 16,
@@ -2756,7 +2800,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 2,
         "media_delta_posicao": -1.5,
-        "media_delta_tempo_s": 55.095,
+        "media_delta_tempo_s": 4.77,
         "participacoes": 11,
         "escalao": "F 65",
         "posicao_escalao": 2,
@@ -2778,7 +2822,7 @@
         "melhorou_posicao": 2,
         "piorou_posicao": 0,
         "media_delta_posicao": 2.0,
-        "media_delta_tempo_s": 86.625,
+        "media_delta_tempo_s": -50.53,
         "participacoes": 11,
         "escalao": "F 65",
         "posicao_escalao": 5,
@@ -2800,7 +2844,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 2,
         "media_delta_posicao": -1.5,
-        "media_delta_tempo_s": 28.17,
+        "media_delta_tempo_s": -3.93,
         "participacoes": 9,
         "escalao": "F 55",
         "posicao_escalao": 2,
@@ -2833,7 +2877,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 11.0,
-        "media_delta_tempo_s": -440.56,
+        "media_delta_tempo_s": null,
         "participacoes": 6,
         "escalao": "M 40",
         "posicao_escalao": 15,
@@ -2877,7 +2921,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 1,
         "media_delta_posicao": -15.5,
-        "media_delta_tempo_s": 5.64,
+        "media_delta_tempo_s": -4.16,
         "participacoes": 7,
         "escalao": "M 40",
         "posicao_escalao": 5,
@@ -2899,7 +2943,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 3.0,
-        "media_delta_tempo_s": 57.55,
+        "media_delta_tempo_s": null,
         "participacoes": 4,
         "escalao": "Seniores - Femininos",
         "posicao_escalao": 12,
@@ -2943,7 +2987,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 0,
         "media_delta_posicao": 0.0,
-        "media_delta_tempo_s": 285.4,
+        "media_delta_tempo_s": null,
         "participacoes": 2,
         "escalao": "Sub 20 - Masculinos",
         "posicao_escalao": 15,
@@ -2965,7 +3009,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -6.0,
-        "media_delta_tempo_s": 55.67,
+        "media_delta_tempo_s": null,
         "participacoes": 8,
         "escalao": "Sub 18 - Femininos",
         "posicao_escalao": 4,
@@ -2998,7 +3042,7 @@
         "melhorou_posicao": 2,
         "piorou_posicao": 0,
         "media_delta_posicao": 2.5,
-        "media_delta_tempo_s": 0.165,
+        "media_delta_tempo_s": -33.66,
         "participacoes": 11,
         "escalao": "F 60",
         "posicao_escalao": 9,
@@ -3020,7 +3064,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 2,
         "media_delta_posicao": -4.0,
-        "media_delta_tempo_s": 72.065,
+        "media_delta_tempo_s": 20.21,
         "participacoes": 7,
         "escalao": "F 50",
         "posicao_escalao": 44,
@@ -3042,7 +3086,7 @@
         "melhorou_posicao": 2,
         "piorou_posicao": 0,
         "media_delta_posicao": 13.0,
-        "media_delta_tempo_s": -262.63,
+        "media_delta_tempo_s": -9.31,
         "participacoes": 11,
         "escalao": "M 40",
         "posicao_escalao": 17,
@@ -3064,7 +3108,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -1.0,
-        "media_delta_tempo_s": 156.47,
+        "media_delta_tempo_s": null,
         "participacoes": 6,
         "escalao": "F 40",
         "posicao_escalao": 7,
@@ -3108,7 +3152,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -6.0,
-        "media_delta_tempo_s": 76.03,
+        "media_delta_tempo_s": null,
         "participacoes": 10,
         "escalao": "Sub 18 - Femininos",
         "posicao_escalao": 3,
@@ -3174,7 +3218,7 @@
         "melhorou_posicao": 2,
         "piorou_posicao": 0,
         "media_delta_posicao": 4.0,
-        "media_delta_tempo_s": 19.585,
+        "media_delta_tempo_s": -31.92,
         "participacoes": 11,
         "escalao": "F 55",
         "posicao_escalao": 19,
@@ -3196,7 +3240,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -2.0,
-        "media_delta_tempo_s": 116.07,
+        "media_delta_tempo_s": null,
         "participacoes": 11,
         "escalao": "F 55",
         "posicao_escalao": 18,
@@ -3218,7 +3262,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 1.0,
-        "media_delta_tempo_s": 194.5,
+        "media_delta_tempo_s": null,
         "participacoes": 11,
         "escalao": "M 50",
         "posicao_escalao": 38,
@@ -3240,7 +3284,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -1.0,
-        "media_delta_tempo_s": 98.49,
+        "media_delta_tempo_s": null,
         "participacoes": 1,
         "escalao": "M 75",
         "posicao_escalao": 27,
@@ -3273,7 +3317,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 14.0,
-        "media_delta_tempo_s": -38.92,
+        "media_delta_tempo_s": null,
         "participacoes": 6,
         "escalao": "Seniores - Femininos",
         "posicao_escalao": 24,
@@ -3295,7 +3339,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 3.0,
-        "media_delta_tempo_s": -315.73,
+        "media_delta_tempo_s": null,
         "participacoes": 5,
         "escalao": "Seniores - Masculinos",
         "posicao_escalao": 29,
@@ -3317,7 +3361,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 1.0,
-        "media_delta_tempo_s": 107.86,
+        "media_delta_tempo_s": null,
         "participacoes": 9,
         "escalao": "Seniores - Femininos",
         "posicao_escalao": 4,
@@ -3372,7 +3416,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 2,
         "media_delta_posicao": -13.0,
-        "media_delta_tempo_s": -183.775,
+        "media_delta_tempo_s": 0.21,
         "participacoes": 6,
         "escalao": "M 55",
         "posicao_escalao": 31,
@@ -3405,7 +3449,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -2.0,
-        "media_delta_tempo_s": 71.945,
+        "media_delta_tempo_s": 6.1,
         "participacoes": 11,
         "escalao": "M 60",
         "posicao_escalao": 22,
@@ -3427,7 +3471,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 11.0,
-        "media_delta_tempo_s": -35.14,
+        "media_delta_tempo_s": null,
         "participacoes": 7,
         "escalao": "Seniores - Femininos",
         "posicao_escalao": 25,
@@ -3471,7 +3515,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 1,
         "media_delta_posicao": -1.5,
-        "media_delta_tempo_s": -195.2,
+        "media_delta_tempo_s": 11.78,
         "participacoes": 7,
         "escalao": "M 50",
         "posicao_escalao": 29,
@@ -3493,7 +3537,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 1,
         "media_delta_posicao": -3.0,
-        "media_delta_tempo_s": -182.215,
+        "media_delta_tempo_s": 13.95,
         "participacoes": 11,
         "escalao": "M 50",
         "posicao_escalao": 27,
@@ -3515,7 +3559,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 0,
         "media_delta_posicao": 0.0,
-        "media_delta_tempo_s": 138.47,
+        "media_delta_tempo_s": null,
         "participacoes": 6,
         "escalao": "M 65",
         "posicao_escalao": 30,
@@ -3559,7 +3603,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -8.0,
-        "media_delta_tempo_s": 231.14,
+        "media_delta_tempo_s": null,
         "participacoes": 10,
         "escalao": "F 55",
         "posicao_escalao": 18,
@@ -3603,7 +3647,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 2.0,
-        "media_delta_tempo_s": 106.38,
+        "media_delta_tempo_s": null,
         "participacoes": 4,
         "escalao": "M 65",
         "posicao_escalao": 45,
@@ -3636,7 +3680,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 1.0,
-        "media_delta_tempo_s": 108.64,
+        "media_delta_tempo_s": null,
         "participacoes": 4,
         "escalao": "F 50",
         "posicao_escalao": 36,
@@ -3702,7 +3746,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 15.0,
-        "media_delta_tempo_s": -452.97,
+        "media_delta_tempo_s": null,
         "participacoes": 1,
         "escalao": "M 35",
         "posicao_escalao": 63,
@@ -3724,7 +3768,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -28.0,
-        "media_delta_tempo_s": -275.63,
+        "media_delta_tempo_s": null,
         "participacoes": 10,
         "escalao": "M 55",
         "posicao_escalao": 24,
@@ -3768,7 +3812,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 1.0,
-        "media_delta_tempo_s": -358.88,
+        "media_delta_tempo_s": null,
         "participacoes": 6,
         "escalao": "M 45",
         "posicao_escalao": 57,
@@ -3812,7 +3856,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 29.0,
-        "media_delta_tempo_s": -1273.42,
+        "media_delta_tempo_s": null,
         "participacoes": 1,
         "escalao": "M 35",
         "posicao_escalao": 63,
@@ -3834,7 +3878,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 1,
         "media_delta_posicao": -4.5,
-        "media_delta_tempo_s": -306.795,
+        "media_delta_tempo_s": 78.51,
         "participacoes": 6,
         "escalao": "M 45",
         "posicao_escalao": 57,
@@ -3856,7 +3900,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -32.0,
-        "media_delta_tempo_s": -254.33,
+        "media_delta_tempo_s": null,
         "participacoes": 11,
         "escalao": "M 55",
         "posicao_escalao": 20,
@@ -3900,7 +3944,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 2,
         "media_delta_posicao": -8.0,
-        "media_delta_tempo_s": -170.495,
+        "media_delta_tempo_s": 12.84,
         "participacoes": 9,
         "escalao": "M 45",
         "posicao_escalao": 43,
@@ -3955,7 +3999,7 @@
         "melhorou_posicao": 1,
         "piorou_posicao": 0,
         "media_delta_posicao": 9.0,
-        "media_delta_tempo_s": -328.2,
+        "media_delta_tempo_s": null,
         "participacoes": 8,
         "escalao": "Seniores - Masculinos",
         "posicao_escalao": 25,
@@ -3977,7 +4021,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 2,
         "media_delta_posicao": -7.5,
-        "media_delta_tempo_s": 153.3,
+        "media_delta_tempo_s": 17.74,
         "participacoes": 10,
         "escalao": "M 60",
         "posicao_escalao": 25,
@@ -4054,7 +4098,7 @@
         "melhorou_posicao": 0,
         "piorou_posicao": 1,
         "media_delta_posicao": -21.0,
-        "media_delta_tempo_s": 169.02,
+        "media_delta_tempo_s": null,
         "participacoes": 5,
         "escalao": "Seniores - Masculinos",
         "posicao_escalao": 26,
@@ -4075,5 +4119,5 @@
     }
   ],
   "prev_season": "2025-26",
-  "updated_at": "2026-12-13T15:55:11Z"
+  "updated_at": "2026-12-13T16:05:50Z"
 }

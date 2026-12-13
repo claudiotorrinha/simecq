@@ -193,7 +193,9 @@ export function RaceStatsView({ data, raceData, previousRaceData, selectedRaceId
             <strong className="delta-up">{vsPrevBetter}</strong> {vsPrevBetter === 1 ? 'subiu' : 'subiram'} no escalão,{' '}
             <strong className="delta-down">{vsPrevWorse}</strong> {vsPrevWorse === 1 ? 'desceu' : 'desceram'}
             {vsPrevSame > 0 && <>{' '}e <strong>{vsPrevSame}</strong> {vsPrevSame === 1 ? 'ficou igual' : 'ficaram iguais'}</>}.
-            {vsPrevTimed.length > 0 && <>{' '}Com tempo comparável, <strong>{vsPrevFaster}</strong> de {vsPrevTimed.length} foram mais rápidos.</>}
+            {raceData.percurso_alterado
+              ? <>{' '}O percurso mudou desde a época anterior, por isso os tempos não são comparados.</>
+              : vsPrevTimed.length > 0 && <>{' '}Com tempo comparável, <strong>{vsPrevFaster}</strong> de {vsPrevTimed.length} foram mais rápidos.</>}
           </p>
         )}
       </section>

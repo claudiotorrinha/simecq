@@ -16,7 +16,10 @@ export const DeltaTime = ({ prev }) => {
   if (!prev) return <span className="delta delta-none">—</span>;
   const d = prev.delta_tempo_s;
   if (d === null || d === undefined) {
-    // only hidden when the escalão change also changed the distance
+    // hidden when the distance changed: a new course for this GP, or a new escalão band
+    if (prev.percurso_alterado) {
+      return <span className="delta delta-none" title={`Época anterior: ${prev.tempo} (percurso diferente)`}>—</span>;
+    }
     return prev.mudou_escalao
       ? <span className="delta-tag" title={`Época anterior: ${prev.escalao} (outra distância)`}>↑ escalão</span>
       : <span className="delta delta-none">—</span>;

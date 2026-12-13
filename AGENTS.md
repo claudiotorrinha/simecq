@@ -85,6 +85,7 @@ The default run is incremental. Races older than 21 days (`REFRESH_WINDOW_DAYS`)
   - `delta_tempo_s` is `tempo - prev.tempo`. A negative value means they were faster. It is `null` only when the distance changed (`mesmo_percurso = false`).
   - `mudou_escalao` says whether the escalão changed.
   - `mesmo_percurso` (see `same_course()`): the times are comparable if the escalão is the same, **or** both escalões are in the same distance band of the Normas Gerais (`distance_band()`), **or** they ran in the same prova (the same start) of that GP in either season. The archive keeps the prova (`p`) of each result for this purpose.
+  - **Course changes:** when a GP changes its course from one season to the next, add `(season, gp_key)` to `COURSE_CHANGES`. Every comparison in that GP then gets `mesmo_percurso = false`, `percurso_alterado = true` and no `delta_tempo_s`, but keeps `delta_posicao`. The race gets `percurso_alterado: true`, and the Vista da Etapa says the times aren't compared. Example: `("2026-27", "cruz-quebrada")`.
   - Normas Gerais distance bands, 44th edition (`/public/uploads/normas-gerais-trofeu.pdf`, section 4):
 
     | Band | Escalões |

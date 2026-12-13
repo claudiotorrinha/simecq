@@ -54,6 +54,12 @@ EDITION_YEAR_OFFSET = 1982
 # Event slugs that canonical_gp() can't map on its own. slug -> gp_key
 GP_KEY_OVERRIDES = {}
 
+# GPs whose course changed from the previous season: (season, gp_key). Times
+# are not compared with the previous season there; positions still are.
+COURSE_CHANGES = {
+    ("2026-27", "cruz-quebrada"),
+}
+
 # Words ignored when building the canonical GP key from a slug.
 GP_STOPWORDS = {"gp", "grande", "premio", "atletismo", "de", "da", "do", "das", "dos", "atletico", "clube"}
 # Spelling variants seen across seasons (e.g. 'ribeira-da-laje' vs 'ribeira-da-lage').
@@ -554,6 +560,10 @@ def add_prev_season(season_json, prev_archive, cur_archive):
     per_athlete = {}
     for race in season_json["races"]:
         prev_race, idx, prev_provas = prev_by_gp.get(race.get("gp_key"), (None, {}, {}))
+        course_changed = (season_json.get("season"), race.get("gp_key")) in COURSE_CHANGES
+        race.pop("percurso_alterado", None)
+        if course_changed and prev_race:
+            race["percurso_alterado"] = True  # the UI explains why there are no time deltas
         for a in race["simecq_results"]:
             a["prev_season"] = None
             if not prev_race:
@@ -562,7 +572,8 @@ def add_prev_season(season_json, prev_archive, cur_archive):
             if not p:
                 continue
             mudou = p["esc"] != a["escalao"]
-            mesmo_percurso = same_course(p["esc"], a["escalao"], prev_provas, cur_provas.get(race["id"], {}))
+            mesmo_percurso = not course_changed and same_course(
+                p["esc"], a["escalao"], prev_provas, cur_provas.get(race["id"], {}))
             cur_s, prev_s = parse_time_seconds(a["tempo"]), parse_time_seconds(p["t"])
             delta_t = round(cur_s - prev_s, 3) if (cur_s is not None and prev_s is not None and mesmo_percurso) else None
             a["prev_season"] = {
@@ -577,6 +588,8 @@ def add_prev_season(season_json, prev_archive, cur_archive):
                 "mudou_escalao": mudou,
                 "mesmo_percurso": mesmo_percurso,
             }
+            if course_changed:
+                a["prev_season"]["percurso_alterado"] = True  # new course, not a new distance band
             per_athlete.setdefault(a["athlete_key"], []).append(a["prev_season"])
 
     for b in season_json["best_athletes"]:
